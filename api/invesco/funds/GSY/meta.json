@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$49.96",
-  "value": 49.963937,
-  "asOfDate": "Nov 30 2026"
+  "display": "$49.94",
+  "value": 49.941525,
+  "asOfDate": "Dec 01 2026"
  },
  "marketPrice": {
   "display": "$49.95",
   "value": 49.95,
-  "asOfDate": "Nov 30 2026"
+  "asOfDate": "Dec 01 2026"
  },
  "premiumDiscount": {
-  "display": "-0.03%",
-  "value": -0.03
+  "display": "0.02%",
+  "value": 0.02
  },
  "aum": {
-  "display": "$4,157.00 M",
-  "value": 4156999541.3,
-  "asOfDate": "Nov 30 2026",
+  "display": "$4,155.13 M",
+  "value": 4155134855.02,
+  "asOfDate": "Dec 01 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -54,15 +54,15 @@
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 4.4,
-  "secYield": 4.67,
-  "secYieldText": "4.67%",
+  "secYield": 4.68,
+  "secYieldText": "4.68%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Oct 31 2026",
-   "priceReturnsAsOf": "Nov 30 2026",
+   "priceReturnsAsOf": "Dec 01 2026",
    "mo1": 0.2,
    "mo1Text": "0.20%",
    "qtd": 0.69,
@@ -929,8 +929,8 @@
   ],
   "pageSize": 250,
   "totalRows": 425,
-  "asOfDate": "2026-11-30",
-  "asOf": "Nov 30 2026",
+  "asOfDate": "2026-12-01",
+  "asOf": "Dec 01 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -942,8 +942,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4730,
-  "asOf": "Nov 30 2026",
+  "totalRows": 4731,
+  "asOf": "Dec 01 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
