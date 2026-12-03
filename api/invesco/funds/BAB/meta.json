@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$25.63",
-  "value": 25.633332,
-  "asOfDate": "Dec 01 2026"
+  "display": "$25.61",
+  "value": 25.607023,
+  "asOfDate": "Dec 02 2026"
  },
  "marketPrice": {
-  "display": "$25.54",
-  "value": 25.54,
-  "asOfDate": "Dec 01 2026"
+  "display": "$25.50",
+  "value": 25.5,
+  "asOfDate": "Dec 02 2026"
  },
  "premiumDiscount": {
-  "display": "-0.36%",
-  "value": -0.36
+  "display": "-0.42%",
+  "value": -0.42
  },
  "aum": {
-  "display": "$860.00 M",
-  "value": 859998302.81,
-  "asOfDate": "Dec 01 2026",
+  "display": "$859.12 M",
+  "value": 859115629.64,
+  "asOfDate": "Dec 02 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -54,17 +54,17 @@
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 4.54,
-  "secYield": 5.51,
-  "secYieldText": "5.51%",
+  "secYield": 5.56,
+  "secYieldText": "5.56%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Oct 31 2026",
-   "priceReturnsAsOf": "Dec 02 2026",
-   "mo1": -1.28,
-   "mo1Text": "-1.28%",
+   "priceReturnsAsOf": "Dec 03 2026",
+   "mo1": -1.39,
+   "mo1Text": "-1.39%",
    "qtd": 1.39,
    "qtdText": "1.39%",
    "ytd": -0.89,
@@ -912,8 +912,8 @@
   ],
   "pageSize": 250,
   "totalRows": 2185,
-  "asOfDate": "2026-12-01",
-  "asOf": "Dec 01 2026",
+  "asOfDate": "2026-12-02",
+  "asOf": "Dec 02 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -925,8 +925,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4286,
-  "asOf": "Dec 02 2026",
+  "totalRows": 4287,
+  "asOf": "Dec 03 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

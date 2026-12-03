@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$20.12",
-  "value": 20.115484,
-  "asOfDate": "Dec 01 2026"
+  "display": "$20.11",
+  "value": 20.113383,
+  "asOfDate": "Dec 02 2026"
  },
  "marketPrice": {
   "display": "$20.13",
   "value": 20.13,
-  "asOfDate": "Dec 01 2026"
+  "asOfDate": "Dec 02 2026"
  },
  "premiumDiscount": {
-  "display": "0.07%",
-  "value": 0.07
+  "display": "0.08%",
+  "value": 0.08
  },
  "aum": {
-  "display": "$3,542.34 M",
-  "value": 3542336674.92,
-  "asOfDate": "Dec 01 2026",
+  "display": "$3,541.97 M",
+  "value": 3541966835.25,
+  "asOfDate": "Dec 02 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -54,17 +54,17 @@
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 4.45,
-  "secYield": 5.16,
-  "secYieldText": "5.16%",
+  "secYield": 5.17,
+  "secYieldText": "5.17%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Oct 31 2026",
-   "priceReturnsAsOf": "Dec 02 2026",
-   "mo1": -0.05,
-   "mo1Text": "-0.05%",
+   "priceReturnsAsOf": "Dec 03 2026",
+   "mo1": 0,
+   "mo1Text": "0.00%",
    "qtd": 0.6,
    "qtdText": "0.60%",
    "ytd": 1.76,
@@ -504,9 +504,9 @@
    "holdings/002.json"
   ],
   "pageSize": 250,
-  "totalRows": 498,
-  "asOfDate": "2026-12-01",
-  "asOf": "Dec 01 2026",
+  "totalRows": 499,
+  "asOfDate": "2026-12-02",
+  "asOf": "Dec 02 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -516,8 +516,8 @@
    "history/003.json"
   ],
   "pageSize": 1000,
-  "totalRows": 2090,
-  "asOf": "Dec 02 2026",
+  "totalRows": 2091,
+  "asOf": "Dec 03 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

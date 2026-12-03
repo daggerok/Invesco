@@ -29,28 +29,28 @@
   }
  },
  "nav": {
-  "display": "$143.09",
-  "value": 143.09387,
-  "asOfDate": "Dec 01 2026"
+  "display": "$144.11",
+  "value": 144.114882,
+  "asOfDate": "Dec 02 2026"
  },
  "marketPrice": {
-  "display": "$143.14",
-  "value": 143.14,
-  "asOfDate": "Dec 01 2026"
+  "display": "$144.26",
+  "value": 144.2597,
+  "asOfDate": "Dec 02 2026"
  },
  "premiumDiscount": {
-  "display": "0.03%",
-  "value": 0.03
+  "display": "0.10%",
+  "value": 0.1
  },
  "aum": {
-  "display": "$623.89 M",
-  "value": 623889272.82,
-  "asOfDate": "Dec 01 2026",
+  "display": "$613.93 M",
+  "value": 613929398.39,
+  "asOfDate": "Dec 02 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 0.55,
-  "dividendYieldText": "0.55%",
+  "dividendYield": 0.54,
+  "dividendYieldText": "0.54%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.42,
@@ -62,11 +62,11 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Oct 31 2026",
-   "priceReturnsAsOf": "Dec 02 2026",
-   "mo1": -0.32,
-   "mo1Text": "-0.32%",
-   "qtd": 5.55,
-   "qtdText": "5.55%",
+   "priceReturnsAsOf": "Dec 03 2026",
+   "mo1": -1.88,
+   "mo1Text": "-1.88%",
+   "qtd": 5.35,
+   "qtdText": "5.35%",
    "ytd": 21.42,
    "ytdText": "21.42%",
    "yr1": 22.49,
@@ -355,9 +355,9 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 62,
-  "asOfDate": "2026-12-01",
-  "asOf": "Dec 01 2026",
+  "totalRows": 63,
+  "asOfDate": "2026-12-02",
+  "asOf": "Dec 02 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -369,8 +369,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4020,
-  "asOf": "Dec 02 2026",
+  "totalRows": 4021,
+  "asOf": "Dec 03 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
