@@ -2,7 +2,7 @@
  "ticker": "DBE",
  "page": 1,
  "pageSize": 250,
- "totalRows": 16,
+ "totalRows": 20,
  "headers": [
   "Name",
   "Ticker",
@@ -17,44 +17,44 @@
    "Name": "Invesco Government & Agency Portfolio",
    "Ticker": "AGPXX",
    "Identifier": "825252885",
-   "Weight": "87.969679",
-   "Market Value": "90055692.49",
-   "Shares Held": "90055692.49",
+   "Weight": "88.621171",
+   "Market Value": "90825737.11",
+   "Shares Held": "90825737.11",
    "Asset Category": "Money Market Fund, Taxable"
-  },
-  {
-   "Name": "ICE Brent Crude Oil Future",
-   "Ticker": "-",
-   "Identifier": "COG7",
-   "Weight": "32.399628",
-   "Market Value": "33174840",
-   "Shares Held": "348",
-   "Asset Category": "Commodity Future"
   },
   {
    "Name": "NYMEX Light Sweet Crude Oil Future",
    "Ticker": "-",
    "Identifier": "CLG7",
-   "Weight": "28.074621",
-   "Market Value": "28746350",
+   "Weight": "27.219629",
+   "Market Value": "27905500",
    "Shares Held": "335",
+   "Asset Category": "Commodity Future"
+  },
+  {
+   "Name": "ICE Brent Crude Oil Future",
+   "Ticker": "-",
+   "Identifier": "COG7",
+   "Weight": "25.292938",
+   "Market Value": "25930260",
+   "Shares Held": "279",
    "Asset Category": "Commodity Future"
   },
   {
    "Name": "CASH COLLATERAL",
    "Ticker": "-",
    "Identifier": "USDMTM",
-   "Weight": "15.499474",
-   "Market Value": "15870323.21",
-   "Shares Held": "15870323.21",
+   "Weight": "12.129998",
+   "Market Value": "12435645.15",
+   "Shares Held": "12435645.15",
    "Asset Category": "Currency Collateral"
   },
   {
    "Name": "NYMEX Henry Hub Natural Gas Futures",
    "Ticker": "-",
    "Identifier": "NGJ27",
-   "Weight": "11.253795",
-   "Market Value": "11523060",
+   "Weight": "11.263545",
+   "Market Value": "11547360",
    "Shares Held": "486",
    "Asset Category": "Commodity Future"
   },
@@ -62,8 +62,8 @@
    "Name": "ICE Gas Oil Future",
    "Ticker": "-",
    "Identifier": "QSM7",
-   "Weight": "11.200388",
-   "Market Value": "11468375",
+   "Weight": "10.984589",
+   "Market Value": "11261375",
    "Shares Held": "115",
    "Asset Category": "Commodity Future"
   },
@@ -71,35 +71,71 @@
    "Name": "NYMEX NY Harbor ULSD Futures",
    "Ticker": "-",
    "Identifier": "HOM7",
-   "Weight": "8.178077",
-   "Market Value": "8373750",
+   "Weight": "7.881376",
+   "Market Value": "8079968.4",
    "Shares Held": "58",
+   "Asset Category": "Commodity Future"
+  },
+  {
+   "Name": "ICE Brent Crude Oil Future",
+   "Ticker": "-",
+   "Identifier": "COH7",
+   "Weight": "6.339695",
+   "Market Value": "6499440",
+   "Shares Held": "72",
    "Asset Category": "Commodity Future"
   },
   {
    "Name": "NYMEX Reformulated Gasoline Blendstock for Oxygen Blending RBOB Futures",
    "Ticker": "-",
    "Identifier": "XBF7",
-   "Weight": "7.604547",
-   "Market Value": "7786497.6",
-   "Shares Held": "72",
+   "Weight": "5.867789",
+   "Market Value": "6015643.2",
+   "Shares Held": "57",
+   "Asset Category": "Commodity Future"
+  },
+  {
+   "Name": "NYMEX Reformulated Gasoline Blendstock for Oxygen Blending RBOB Futures",
+   "Ticker": "-",
+   "Identifier": "XBZ7",
+   "Weight": "1.486243",
+   "Market Value": "1523692.8",
+   "Shares Held": "16",
    "Asset Category": "Commodity Future"
   },
   {
    "Name": "CASH & EQUIVALENTS",
    "Ticker": "-",
    "Identifier": "CASHUSD00",
-   "Weight": "-3.469153",
-   "Market Value": "-3552157.65",
-   "Shares Held": "-3552157.65",
+   "Weight": "-0.751169",
+   "Market Value": "-770096.22",
+   "Shares Held": "-770096.22",
    "Asset Category": "Currency"
+  },
+  {
+   "Name": "CONTRA FUTURE GASOLINE RBOB FUT DEC27XBZ7 COMB",
+   "Ticker": "-",
+   "Identifier": "XBZ7",
+   "Weight": "-1.486243",
+   "Market Value": "-1523692.8",
+   "Shares Held": "-16",
+   "Asset Category": "Synthetic Cash"
   },
   {
    "Name": "CONTRA FUTURE GASOLINE RBOB FUT JAN27XBF7 COMB",
    "Ticker": "-",
    "Identifier": "XBF7",
-   "Weight": "-7.604547",
-   "Market Value": "-7786497.6",
+   "Weight": "-5.867789",
+   "Market Value": "-6015643.2",
+   "Shares Held": "-57",
+   "Asset Category": "Synthetic Cash"
+  },
+  {
+   "Name": "CONTRA FUTURE BRENT CRUDE FUTR MAR27COH7",
+   "Ticker": "-",
+   "Identifier": "COH7",
+   "Weight": "-6.339695",
+   "Market Value": "-6499440",
    "Shares Held": "-72",
    "Asset Category": "Synthetic Cash"
   },
@@ -107,8 +143,8 @@
    "Name": "CONTRA FUTURE NY HARB ULSD FUT JUN27HOM7 COMB",
    "Ticker": "-",
    "Identifier": "HOM7",
-   "Weight": "-8.178077",
-   "Market Value": "-8373750",
+   "Weight": "-7.881376",
+   "Market Value": "-8079968.4",
    "Shares Held": "-58",
    "Asset Category": "Synthetic Cash"
   },
@@ -116,8 +152,8 @@
    "Name": "CONTRA FUTURE LOW SU GASOIL G JUN27QSM7",
    "Ticker": "-",
    "Identifier": "QSM7",
-   "Weight": "-11.200388",
-   "Market Value": "-11468375",
+   "Weight": "-10.984589",
+   "Market Value": "-11261375",
    "Shares Held": "-115",
    "Asset Category": "Synthetic Cash"
   },
@@ -125,27 +161,27 @@
    "Name": "CONTRA FUTURE NATURAL GAS FUTR APR27NGJ27 COMB",
    "Ticker": "-",
    "Identifier": "NGJ27",
-   "Weight": "-11.253795",
-   "Market Value": "-11523060",
+   "Weight": "-11.263545",
+   "Market Value": "-11547360",
    "Shares Held": "-486",
-   "Asset Category": "Synthetic Cash"
-  },
-  {
-   "Name": "CONTRA FUTURE WTI CRUDE FUTURE FEB27CLG7 COMB",
-   "Ticker": "-",
-   "Identifier": "CLG7",
-   "Weight": "-28.074621",
-   "Market Value": "-28746350",
-   "Shares Held": "-335",
    "Asset Category": "Synthetic Cash"
   },
   {
    "Name": "CONTRA FUTURE BRENT CRUDE FUTR FEB27COG7",
    "Ticker": "-",
    "Identifier": "COG7",
-   "Weight": "-32.399628",
-   "Market Value": "-33174840",
-   "Shares Held": "-348",
+   "Weight": "-25.292938",
+   "Market Value": "-25930260",
+   "Shares Held": "-279",
+   "Asset Category": "Synthetic Cash"
+  },
+  {
+   "Name": "CONTRA FUTURE WTI CRUDE FUTURE FEB27CLG7 COMB",
+   "Ticker": "-",
+   "Identifier": "CLG7",
+   "Weight": "-27.219629",
+   "Market Value": "-27905500",
+   "Shares Held": "-335",
    "Asset Category": "Synthetic Cash"
   },
   {
@@ -153,7 +189,7 @@
    "Ticker": "-",
    "Identifier": "-",
    "Weight": "",
-   "Market Value": "18797.48",
+   "Market Value": "28478.6",
    "Shares Held": "0",
    "Asset Category": "Currency"
   }
