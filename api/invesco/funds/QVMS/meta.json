@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$32.67",
-  "value": 32.671202,
-  "asOfDate": "Dec 03 2026"
+  "display": "$32.64",
+  "value": 32.637288,
+  "asOfDate": "Dec 04 2026"
  },
  "marketPrice": {
-  "display": "$32.68",
-  "value": 32.6844,
-  "asOfDate": "Dec 03 2026"
+  "display": "$32.66",
+  "value": 32.664,
+  "asOfDate": "Dec 04 2026"
  },
  "premiumDiscount": {
-  "display": "0.04%",
-  "value": 0.04
+  "display": "0.08%",
+  "value": 0.08
  },
  "aum": {
-  "display": "$238.50 M",
-  "value": 238499809.88,
-  "asOfDate": "Dec 03 2026",
+  "display": "$238.25 M",
+  "value": 238252232.61,
+  "asOfDate": "Dec 04 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -61,24 +61,24 @@
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
-   "asOfDate": "Oct 31 2026",
-   "priceReturnsAsOf": "Dec 03 2026",
-   "mo1": -1.27,
-   "mo1Text": "-1.27%",
-   "qtd": 1.4,
-   "qtdText": "1.40%",
-   "ytd": 17.84,
-   "ytdText": "17.84%",
-   "yr1": 20.81,
-   "yr1Text": "20.81%",
-   "yr3": 18.42,
-   "yr3Text": "18.42%",
-   "yr5": 7.04,
-   "yr5Text": "7.04%",
+   "asOfDate": "Nov 30 2026",
+   "priceReturnsAsOf": "Dec 04 2026",
+   "mo1": -2.91,
+   "mo1Text": "-2.91%",
+   "qtd": 1.33,
+   "qtdText": "1.33%",
+   "ytd": 16.51,
+   "ytdText": "16.51%",
+   "yr1": 16.13,
+   "yr1Text": "16.13%",
+   "yr3": 14.87,
+   "yr3Text": "14.87%",
+   "yr5": 7.11,
+   "yr5Text": "7.11%",
    "yr10": null,
    "yr10Text": "—",
-   "sinceInception": 6.81,
-   "sinceInceptionText": "6.81%"
+   "sinceInception": 6.48,
+   "sinceInceptionText": "6.48%"
   },
   "quarterEnd": {
    "asOfDate": "Sep 30 2026",
@@ -90,7 +90,7 @@
    "sinceInception": null
   },
   "returnsBasis": "official Invesco month-end NAV total returns (invesco.com fund API); periods Invesco does not publish (young funds) are filled from adjusted closes up to the last close (performanceAsOf is the date of the official table, the filled periods end later)",
-  "performanceAsOf": "2026-10-31"
+  "performanceAsOf": "2026-11-30"
  },
  "distributions": {
   "frequency": "Quarterly",
@@ -204,8 +204,8 @@
    "history/002.json"
   ],
   "pageSize": 1000,
-  "totalRows": 1364,
-  "asOf": "Dec 03 2026",
+  "totalRows": 1365,
+  "asOf": "Dec 04 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
