@@ -155,6 +155,10 @@ The workflow exposes 23 individual inputs plus `advanced` (a JSON object of UPPE
 
 One control is backed by a repository Actions variable, which wins over the file, `advanced` and inputs when nonblank: `SEC_UA` (`vars.SEC_UA`, the real contact for SEC requests, never printed). Set it under **Settings -> Secrets and variables -> Actions -> Variables**. The controls of the retired CSV downloads (`PRODUCT_LIST_URL`, `CATALOG_HTML_URL`, `STORE_RAW_DOWNLOADS`, `PRICES_HISTORY`, `AUDIENCE_TYPE`) were removed, so the resolver rejects them instead of silently ignoring them.
 
+The data commit of the workflow (and of `investments/scripts/update-data.sh`) is the shared `scripts/data-commit.ts`: a run whose values did not change commits nothing (our own `generatedAt`-like stamps are ignored, issuer dates such as `asOf` are data), every data commit is `chore(data): update data`, and 10 or more data commits in a row at the tip of `main` become one commit (`--force-with-lease`, the files stay the same and no other commit is rewritten; repository variable `SQUASH_AFTER`, `0` = never).
+
+The data schedule of the workflow: it starts every workday at 9:42 and 20:12 New York time, minutes computed for this repo from measured run times so that the data apps sharing a source start one after another instead of all at once. `scripts/slot-guard.ts` lets one successful run serve a slot (morning 9:30 to 19:59, evening 20:00 to 9:29): a late or second automatic start (the schedule, or a dispatch with `advanced` `{"starter":"..."}`) ends green in seconds, a manual run always runs.
+
 ### Examples
 
 ```bash
