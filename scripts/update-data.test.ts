@@ -954,6 +954,10 @@ describe('pipeline', () => {
       // three mocked bars (the benchmarks answer the same ones): every horizon and the 252-return statistics are null (never 0), the common date is set
       expect([aaa.metrics.perf1y, aaa.metrics.perfSi, aaa.metrics.vsSpy1y, aaa.metrics.beta1ySpy, aaa.metrics.relStrength3mQqq, aaa.metrics.benchmarkAsOf]).toEqual([null, null, null, null, null, '2026-09-23']);
       expect(bbb.metrics.benchmarkAsOf).toBeNull();
+      // ranges.json (shared price-ranges block) from the same chart request: only the updated fund has a data file, so one entry; the three mocked bars cover no window
+      const ranges = await readJson(root, 'ranges.json');
+      expect([ranges.windows, ranges.counts, Object.keys(ranges.ranges)]).toEqual([['1W', '1M', '1Q', '6M', '1Y', '2Y', '3Y', '5Y', '10Y'], { symbols: 1 }, ['AAA']]);
+      expect(ranges.ranges.AAA).toEqual({ asOf: '2026-09-23', close: 101, since: '2026-09-21', low: Array(9).fill(null), high: Array(9).fill(null) });
       expect([typeof aaa.metrics.athPrice, aaa.metrics.athBasis]).toEqual(['number', expect.stringMatching(/^daily closes since \d{4}-\d{2}-\d{2}$/)]);
       // no fabricated "null" keys, quarter-end block keeps its shape
       const meta = await readJson(root, 'funds/AAA/meta.json');
@@ -1437,8 +1441,13 @@ describe('pipeline 4', () => {
       result.indicators.adjclose[0] = { adjclose: [100.5, 101] };
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
         String(input).includes('/v8/finance/chart/') ? new Response(JSON.stringify(windowed), { status: 200 }) : good(input, init)) as unknown as typeof fetch;
+      const rangesPath = Object.keys(first).find((path) => path.endsWith('ranges.json'))!;
+      const rangesBefore = JSON.parse(readFileSync(rangesPath, 'utf8')).ranges.AAA;
       await runUpdater(pipelineControls({ HISTORY_RANGE: '1y' }));
-      expect(snapshot(dir)).toEqual(first);
+      // ranges.json reads the same short chart: its `since` moves by the one day the window lost (inside the block's 31 day tolerance), asOf and the closes stay
+      const rangesAfter = JSON.parse(readFileSync(rangesPath, 'utf8')).ranges.AAA;
+      expect([rangesAfter.asOf, rangesAfter.close, rangesAfter.since]).toEqual([rangesBefore.asOf, rangesBefore.close, '2026-09-22']);
+      expect(snapshot(dir)).toEqual({ ...first, [rangesPath]: snapshot(dir)[rangesPath] });
       expect((await readJson(root, 'funds/AAA/meta.json')).history.totalRows).toBe(3);
     });
   });
