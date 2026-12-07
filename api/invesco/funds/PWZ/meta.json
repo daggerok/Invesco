@@ -49,24 +49,24 @@
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 4.02,
-  "dividendYieldText": "4.02%",
+  "dividendYield": 4.01,
+  "dividendYieldText": "4.01%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 4.03,
-  "secYield": 4.31,
-  "secYieldText": "4.31%",
+  "secYield": 4.3,
+  "secYieldText": "4.30%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 04 2026",
-   "mo1": -1.51,
-   "mo1Text": "-1.51%",
-   "qtd": 2.92,
-   "qtdText": "2.92%",
+   "priceReturnsAsOf": "Dec 07 2026",
+   "mo1": -1.8,
+   "mo1Text": "-1.80%",
+   "qtd": 2.88,
+   "qtdText": "2.88%",
    "ytd": -1.15,
    "ytdText": "-1.15%",
    "yr1": -1.28,
@@ -1020,8 +1020,8 @@
   ],
   "pageSize": 250,
   "totalRows": 1210,
-  "asOfDate": "2026-12-03",
-  "asOf": "Dec 03 2026",
+  "asOfDate": "2026-12-04",
+  "asOf": "Dec 04 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -1033,8 +1033,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4813,
-  "asOf": "Dec 04 2026",
+  "totalRows": 4814,
+  "asOf": "Dec 07 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
