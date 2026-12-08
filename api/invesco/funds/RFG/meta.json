@@ -29,28 +29,28 @@
   }
  },
  "nav": {
-  "display": "$55.90",
-  "value": 55.896683,
-  "asOfDate": "Dec 04 2026"
+  "display": "$54.82",
+  "value": 54.820124,
+  "asOfDate": "Dec 07 2026"
  },
  "marketPrice": {
-  "display": "$55.96",
-  "value": 55.9553,
-  "asOfDate": "Dec 04 2026"
+  "display": "$54.85",
+  "value": 54.85,
+  "asOfDate": "Dec 07 2026"
  },
  "premiumDiscount": {
-  "display": "0.10%",
-  "value": 0.1
+  "display": "0.05%",
+  "value": 0.05
  },
  "aum": {
-  "display": "$308.00 M",
-  "value": 307996594.01,
-  "asOfDate": "Dec 04 2026",
+  "display": "$300.97 M",
+  "value": 300968236.99,
+  "asOfDate": "Dec 07 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 0.11,
-  "dividendYieldText": "0.11%",
+  "dividendYield": 0.12,
+  "dividendYieldText": "0.12%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.12,
@@ -62,11 +62,11 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 07 2026",
-   "mo1": 0.59,
-   "mo1Text": "0.59%",
-   "qtd": -8.09,
-   "qtdText": "-8.09%",
+   "priceReturnsAsOf": "Dec 08 2026",
+   "mo1": 0.81,
+   "mo1Text": "0.81%",
+   "qtd": -7.89,
+   "qtdText": "-7.89%",
    "ytd": 3.23,
    "ytdText": "3.23%",
    "yr1": 2.55,
@@ -387,9 +387,9 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 101,
-  "asOfDate": "2026-12-04",
-  "asOf": "Dec 04 2026",
+  "totalRows": 102,
+  "asOfDate": "2026-12-07",
+  "asOf": "Dec 07 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -402,8 +402,8 @@
    "history/006.json"
   ],
   "pageSize": 1000,
-  "totalRows": 5222,
-  "asOf": "Dec 07 2026",
+  "totalRows": 5223,
+  "asOf": "Dec 08 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

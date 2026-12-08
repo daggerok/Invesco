@@ -29,31 +29,31 @@
   }
  },
  "nav": {
-  "display": "$45.92",
-  "value": 45.923195,
-  "asOfDate": "Dec 04 2026"
+  "display": "$45.21",
+  "value": 45.206609,
+  "asOfDate": "Dec 07 2026"
  },
  "marketPrice": {
-  "display": "$45.95",
-  "value": 45.9507,
-  "asOfDate": "Dec 04 2026"
+  "display": "$45.19",
+  "value": 45.1872,
+  "asOfDate": "Dec 07 2026"
  },
  "premiumDiscount": {
-  "display": "0.06%",
-  "value": 0.06
+  "display": "-0.04%",
+  "value": -0.04
  },
  "aum": {
-  "display": "$339.83 M",
-  "value": 339831688.15,
-  "asOfDate": "Dec 04 2026",
+  "display": "$334.53 M",
+  "value": 334528950.73,
+  "asOfDate": "Dec 07 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 1.21,
-  "dividendYieldText": "1.21%",
+  "dividendYield": 1.23,
+  "dividendYieldText": "1.23%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 1.07,
+  "distributionRate": 1.09,
   "secYield": 1.06,
   "secYieldText": "1.06%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
@@ -62,7 +62,7 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 07 2026",
+   "priceReturnsAsOf": "Dec 08 2026",
    "mo1": 0.13,
    "mo1Text": "0.13%",
    "qtd": -0.72,
@@ -264,8 +264,8 @@
   ],
   "pageSize": 250,
   "totalRows": 114,
-  "asOfDate": "2026-12-04",
-  "asOf": "Dec 04 2026",
+  "asOfDate": "2026-12-07",
+  "asOf": "Dec 07 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -275,8 +275,8 @@
    "history/003.json"
   ],
   "pageSize": 1000,
-  "totalRows": 2428,
-  "asOf": "Dec 07 2026",
+  "totalRows": 2429,
+  "asOf": "Dec 08 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

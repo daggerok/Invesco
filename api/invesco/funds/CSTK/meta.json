@@ -29,31 +29,31 @@
   }
  },
  "nav": {
-  "display": "$32.37",
-  "value": 32.366861,
-  "asOfDate": "Dec 04 2026"
+  "display": "$32.13",
+  "value": 32.127147,
+  "asOfDate": "Dec 07 2026"
  },
  "marketPrice": {
-  "display": "$32.41",
-  "value": 32.41,
-  "asOfDate": "Dec 04 2026"
+  "display": "$32.10",
+  "value": 32.1039,
+  "asOfDate": "Dec 07 2026"
  },
  "premiumDiscount": {
-  "display": "0.13%",
-  "value": 0.13
+  "display": "-0.07%",
+  "value": -0.07
  },
  "aum": {
-  "display": "$185.46 M",
-  "value": 185462143.55,
-  "asOfDate": "Dec 04 2026",
+  "display": "$184.09 M",
+  "value": 184088583.83,
+  "asOfDate": "Dec 07 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 1.84,
-  "dividendYieldText": "1.84%",
+  "dividendYield": 1.86,
+  "dividendYieldText": "1.86%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 1.49,
+  "distributionRate": 1.5,
   "secYield": 1.66,
   "secYieldText": "1.66%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
@@ -62,7 +62,7 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 07 2026",
+   "priceReturnsAsOf": "Dec 08 2026",
    "mo1": -1.23,
    "mo1Text": "-1.23%",
    "qtd": -1.29,
@@ -128,8 +128,8 @@
   ],
   "pageSize": 250,
   "totalRows": 62,
-  "asOfDate": "2026-12-04",
-  "asOf": "Dec 04 2026",
+  "asOfDate": "2026-12-07",
+  "asOf": "Dec 07 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -137,8 +137,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 399,
-  "asOf": "Dec 07 2026",
+  "totalRows": 400,
+  "asOf": "Dec 08 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

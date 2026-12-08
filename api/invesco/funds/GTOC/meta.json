@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$24.18",
-  "value": 24.177558,
-  "asOfDate": "Dec 04 2026"
+  "display": "$24.19",
+  "value": 24.192307,
+  "asOfDate": "Dec 07 2026"
  },
  "marketPrice": {
-  "display": "$24.17",
-  "value": 24.1684,
-  "asOfDate": "Dec 04 2026"
+  "display": "$24.18",
+  "value": 24.1848,
+  "asOfDate": "Dec 07 2026"
  },
  "premiumDiscount": {
-  "display": "-0.04%",
-  "value": -0.04
+  "display": "-0.03%",
+  "value": -0.03
  },
  "aum": {
-  "display": "$375.96 M",
-  "value": 375961054.07,
-  "asOfDate": "Dec 04 2026",
+  "display": "$368.93 M",
+  "value": 368932705.73,
+  "asOfDate": "Dec 07 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -53,16 +53,16 @@
   "dividendYieldText": "4.65%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 5.12,
-  "secYield": 5.11,
-  "secYieldText": "5.11%",
+  "distributionRate": 5.11,
+  "secYield": 5.09,
+  "secYieldText": "5.09%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 07 2026",
+   "priceReturnsAsOf": "Dec 08 2026",
    "mo1": -0.62,
    "mo1Text": "-0.62%",
    "qtd": 1.72,
@@ -175,8 +175,8 @@
   ],
   "pageSize": 250,
   "totalRows": 757,
-  "asOfDate": "2026-12-04",
-  "asOf": "Dec 04 2026",
+  "asOfDate": "2026-12-07",
+  "asOf": "Dec 07 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -184,8 +184,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 347,
-  "asOf": "Dec 07 2026",
+  "totalRows": 348,
+  "asOf": "Dec 08 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
