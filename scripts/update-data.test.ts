@@ -958,6 +958,10 @@ describe('pipeline', () => {
       const ranges = await readJson(root, 'ranges.json');
       expect([ranges.windows, ranges.counts, Object.keys(ranges.ranges)]).toEqual([['1W', '1M', '1Q', '6M', '1Y', '2Y', '3Y', '5Y', '10Y'], { symbols: 1 }, ['AAA']]);
       expect(ranges.ranges.AAA).toEqual({ asOf: '2026-09-23', close: 101, since: '2026-09-21', low: Array(9).fill(null), high: Array(9).fill(null) });
+      // candles.json (shared candles block) from the same chart request: one entry, the three mocked bars are the D candles and sit in the week of 2026-09-21, month, quarter and year
+      const candles = await readJson(root, 'candles.json');
+      expect([candles.timeframes, candles.counts, Object.keys(candles.candles)]).toEqual([['D', 'W', 'M', 'Q', 'Y'], { symbols: 1 }, ['AAA']]);
+      expect(candles.candles.AAA).toEqual({ asOf: '2026-09-23', close: 101, since: '2026-09-21', D: [['2026-09-21', 100, 100, 100], ['2026-09-22', 100.5, 100.5, 100.5], ['2026-09-23', 101, 101, 101]], W: [null, null, ['2026-09-21', 100, 101, 101]], M: [null, null, ['2026-09-01', 100, 101, 101]], Q: [null, null, ['2026-07-01', 100, 101, 101]], Y: [null, null, ['2026-01-01', 100, 101, 101]], ath: [null, null] });
       expect([typeof aaa.metrics.athPrice, aaa.metrics.athBasis]).toEqual(['number', expect.stringMatching(/^daily closes since \d{4}-\d{2}-\d{2}$/)]);
       // no fabricated "null" keys, quarter-end block keeps its shape
       const meta = await readJson(root, 'funds/AAA/meta.json');
@@ -1442,12 +1446,17 @@ describe('pipeline 4', () => {
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
         String(input).includes('/v8/finance/chart/') ? new Response(JSON.stringify(windowed), { status: 200 }) : good(input, init)) as unknown as typeof fetch;
       const rangesPath = Object.keys(first).find((path) => path.endsWith('ranges.json'))!;
+      const candlesPath = Object.keys(first).find((path) => path.endsWith('candles.json'))!;
+      const candlesBefore = JSON.parse(readFileSync(candlesPath, 'utf8')).candles.AAA;
       const rangesBefore = JSON.parse(readFileSync(rangesPath, 'utf8')).ranges.AAA;
       await runUpdater(pipelineControls({ HISTORY_RANGE: '1y' }));
       // ranges.json reads the same short chart: its `since` moves by the one day the window lost (inside the block's 31 day tolerance), asOf and the closes stay
       const rangesAfter = JSON.parse(readFileSync(rangesPath, 'utf8')).ranges.AAA;
       expect([rangesAfter.asOf, rangesAfter.close, rangesAfter.since]).toEqual([rangesBefore.asOf, rangesBefore.close, '2026-09-22']);
-      expect(snapshot(dir)).toEqual({ ...first, [rangesPath]: snapshot(dir)[rangesPath] });
+      // candles.json reads the same short chart: its `since` moves the same day, asOf and the closes stay
+      const candlesAfter = JSON.parse(readFileSync(candlesPath, 'utf8')).candles.AAA;
+      expect([candlesAfter.asOf, candlesAfter.close, candlesAfter.since]).toEqual([candlesBefore.asOf, candlesBefore.close, '2026-09-22']);
+      expect(snapshot(dir)).toEqual({ ...first, [rangesPath]: snapshot(dir)[rangesPath], [candlesPath]: snapshot(dir)[candlesPath] });
       expect((await readJson(root, 'funds/AAA/meta.json')).history.totalRows).toBe(3);
     });
   });
