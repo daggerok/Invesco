@@ -1530,6 +1530,51 @@ describe('pipeline 4', () => {
       rmSync(summaryDir, { recursive: true, force: true });
     }
   });
+
+  test('a chart that does not join is asked once more from the last published day minus 10 days: not joined twice keeps the history and updates the fund', async () => {
+    quiet();
+    await withTempFeed(MOCK_FUNDS.slice(0, 1), async (root) => {
+      installMockFetch({ listed: MOCK_FUNDS.slice(0, 1) });
+      await runUpdater(pipelineControls());
+      const published = readFileSync(join(fileURLToPath(root), 'funds/AAA/history/001.json'), 'utf8');
+      const meta = readFileSync(join(fileURLToPath(root), 'funds/AAA/meta.json'), 'utf8');
+      // Yahoo answers ONE bar 13 days after the last published day, the retry too: no overlap twice; the issuer NAV changes
+      const last = 1_790_172_800;
+      const good = globalThis.fetch;
+      const urls: string[] = [];
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        urls.push(url);
+        if (url.includes('/v8/finance/chart/')) {
+          const lone = mockChart([102]) as any;
+          const result = lone.chart.result[0];
+          result.timestamp = [last + 13 * 86_400];
+          result.indicators.quote[0] = { close: [102], volume: [40] };
+          result.events = { dividends: {} };
+          return new Response(JSON.stringify(lone), { status: 200 });
+        }
+        if (/shareclasses\/.*\/prices\?/.test(url)) return new Response(JSON.stringify({ ...PRICES_SAMPLE, nav: 210.5 }), { status: 200 });
+        return good(input, init);
+      }) as unknown as typeof fetch;
+      const warned: string[] = [];
+      const warn = console.warn;
+      console.warn = (...args: unknown[]) => { warned.push(args.join(' ')); };
+      process.exitCode = 0;
+      try {
+        await runUpdater(pipelineControls());
+      } finally {
+        console.warn = warn;
+      }
+      expect(process.exitCode ?? 0).toBe(0);
+      expect(readFileSync(join(fileURLToPath(root), 'funds/AAA/history/001.json'), 'utf8')).toBe(published);
+      expect(readFileSync(join(fileURLToPath(root), 'funds/AAA/meta.json'), 'utf8')).not.toBe(meta);
+      const from = Math.floor(Date.parse(new Date(last * 1000).toISOString().slice(0, 10) + 'T00:00:00Z') / 1000) - 10 * 86_400; // last published day minus 10 days
+      expect(urls.some((url) => url.includes('/v8/finance/chart/AAA?') && url.includes(`period1=${from}&`))).toBe(true);
+      const lines = warned.filter((line) => line.startsWith('[ chart    ] AAA:'));
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('kept the published history');
+    });
+  });
 });
 
 
