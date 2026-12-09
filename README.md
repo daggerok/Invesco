@@ -43,7 +43,7 @@ bun scripts/update-data.ts
 
 Run `bun scripts/update-data.ts --help` to print every control with its default and usage examples.
 
-Defaults for every supported control live in `scripts/update-data.config.json`. The CLI and the **Update Invesco ETF data** GitHub Actions workflow share one resolver (`resolveControls` in `scripts/update-data.ts`), applied in this order: file defaults < `advanced` JSON < nonblank workflow inputs < protected Actions variable or environment variable. A blank workflow input inherits the file value, scheduled runs use the file defaults as-is, and `advanced` can set any control, including an empty string on purpose. All supplied filters use **AND** logic.
+Defaults for every supported control live in `scripts/update-data.config.json`. The CLI and the **Update Invesco ETF data** GitHub Actions workflow share one resolver (`resolveControls` in `scripts/update-data.ts`), applied in this order: file defaults < `advanced` JSON < nonblank workflow inputs < environment variable (`SEC_UA`: the repository secret in the workflow). A blank workflow input inherits the file value, scheduled runs use the file defaults as-is, and `advanced` can set any control, including an empty string on purpose. All supplied filters use **AND** logic.
 
 ### Data sources
 
@@ -144,7 +144,7 @@ The table matches `scripts/update-data.config.json` exactly. Every control may a
 | `MAX_RETRIES` | `2` | Retries after the initial request (integer >= 1); network errors, timeouts (45 s per request, headers and body) and HTTP 403/408/425/429/5xx are retried with exponential backoff |
 | `HISTORY_RANGE` | `max` | `max` or a whole number of years such as `5y`; anything else is an error. Sent as explicit `period1`/`period2` so the Yahoo request really shrinks; a window keeps the older published history (rescaled by the overlapping days), and a window that does not join it keeps the fund as published |
 | `SITEMAP_URL` | empty | Override the invesco.com sitemap (https) that lists the fund pages; empty uses the built-in URL |
-| `SEC_UA` | `daggerok ETF feed daggerok@gmail.com` | Declared SEC User-Agent (SEC policy requires a contact); redacted in logs; the protected `SEC_UA` Actions variable overrides it |
+| `SEC_UA` | the line of `~/.config/daggerok/sec-ua` | SEC User-Agent with your contact (`<your name> <your email>`); SEC policy requires automated tools to declare one. Never in a repo file. Order: the environment variable `SEC_UA` (your shell; in the workflow the repository secret `SEC_UA`, masked, passed only to the updater step, never a workflow input), else the one line of `~/.config/daggerok/sec-ua` (outside every repo: the first run of `investments/scripts/update-data.sh` asks for it once and saves it there), else blank: no request reaches SEC EDGAR, the EDGAR fallback is skipped with one `[ notice   ]` line and the published data is kept. Redacted in logs |
 | `EDGAR_FALLBACK` | `true` | SEC EDGAR Form N-PORT-P fallback for funds without invesco.com holdings |
 | `SKIP_YAHOO` | `false` | Skip the Yahoo chart request; the invesco.com data still updates, history and distributions keep their published values |
 | `SKIP_INVESCO` | `false` | Update history only (Yahoo), keeping the previously published fund facts, returns and holdings |
@@ -155,7 +155,7 @@ The table matches `scripts/update-data.config.json` exactly. Every control may a
 
 The workflow exposes 23 individual inputs plus `advanced` (a JSON object of UPPER_CASE control names with scalar values) for everything else, for example `{"HISTORY_PAGE_SIZE": "500", "SITEMAP_URL": "https://www.invesco.com/us/en/sitemap.xml"}`. The output directory is fixed at `api/invesco` and is not a control.
 
-One control is backed by a repository Actions variable, which wins over the file, `advanced` and inputs when nonblank: `SEC_UA` (`vars.SEC_UA`, the real contact for SEC requests, never printed). Set it under **Settings -> Secrets and variables -> Actions -> Variables**. The controls of the retired CSV downloads (`PRODUCT_LIST_URL`, `CATALOG_HTML_URL`, `STORE_RAW_DOWNLOADS`, `PRICES_HISTORY`, `AUDIENCE_TYPE`) were removed, so the resolver rejects them instead of silently ignoring them.
+One control comes only from the environment, in the workflow from the repository secret of the same name: `SEC_UA` (`secrets.SEC_UA`, the real contact for SEC requests, never printed). Set it under **Settings -> Secrets and variables -> Actions -> Secrets**. The controls of the retired CSV downloads (`PRODUCT_LIST_URL`, `CATALOG_HTML_URL`, `STORE_RAW_DOWNLOADS`, `PRICES_HISTORY`, `AUDIENCE_TYPE`) were removed, so the resolver rejects them instead of silently ignoring them.
 
 The data commit of the workflow (and of `investments/scripts/update-data.sh`) is the shared `scripts/data-commit.ts`: a run whose values did not change commits nothing (our own `generatedAt`-like stamps are ignored, issuer dates such as `asOf` are data), every data commit is `chore(data): update data`, and 10 or more data commits in a row at the tip of `main` become one commit (`--force-with-lease`, the files stay the same and no other commit is rewritten; repository variable `SQUASH_AFTER`, `0` = never).
 

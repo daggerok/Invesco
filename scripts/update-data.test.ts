@@ -368,18 +368,18 @@ describe('controls 2', () => {
     expect(config).toMatchObject({
       tickers: [], maxFetches: 0, requestSleep: 1, concurrency: 2, holdingsPageSize: 250, historyPageSize: 1000, maxRetries: 2,
       historyRange: 'max', edgarFallback: true, skipYahoo: false, skipInvesco: false, performanceRanges: {}, totalReturnRanges: {},
-      sitemapUrl: 'https://www.invesco.com/us/en/sitemap.xml', secUa: 'daggerok ETF feed daggerok@gmail.com',
+      sitemapUrl: 'https://www.invesco.com/us/en/sitemap.xml', secUa: '',
     });
     expect(config.aumRange).toBeUndefined();
     expect(config.terRange).toBeUndefined();
     expect(config.dividendYieldRange).toBeUndefined();
-    expect(file.SEC_UA).toBe('daggerok ETF feed daggerok@gmail.com');
+    expect(file.SEC_UA).toBe('');
   });
 
   test('config keys == CONTROL_NAMES == --help entries', async () => {
     expect(Object.keys(file).sort()).toEqual([...CONTROL_NAMES].sort());
     for (const value of Object.values(file)) expect(typeof value).toBe('string');
-    expect(JSON.stringify(file).match(/[\w.]+@[\w.]+/g)).toEqual(['daggerok@gmail.com']);
+    expect(JSON.stringify(file).match(/[\w.]+@[\w.]+/g)).toBeNull(); // no mail address in the config (SEC_UA comes from the environment)
     const help: string[] = [];
     console.log = (...args: unknown[]) => { help.push(args.join(' ')); };
     await main(['--help'], {});
