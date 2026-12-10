@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$74.32",
-  "value": 74.320444,
+  "display": "$74.53",
+  "value": 74.526346,
   "asOfDate": "Dec 09 2026"
  },
  "marketPrice": {
-  "display": "$74.53",
-  "value": 74.535,
+  "display": "$74.79",
+  "value": 74.79,
   "asOfDate": "Dec 09 2026"
  },
  "premiumDiscount": {
-  "display": "0.29%",
-  "value": 0.29
+  "display": "0.35%",
+  "value": 0.35
  },
  "aum": {
   "display": "$3,036.95 M",
@@ -49,11 +49,11 @@
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 3.35,
-  "dividendYieldText": "3.35%",
+  "dividendYield": 3.34,
+  "dividendYieldText": "3.34%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 2.95,
+  "distributionRate": 2.94,
   "secYield": 2.45,
   "secYieldText": "2.45%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
@@ -62,11 +62,11 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 09 2026",
-   "mo1": -2.38,
-   "mo1Text": "-2.38%",
-   "qtd": -1.03,
-   "qtdText": "-1.03%",
+   "priceReturnsAsOf": "Dec 10 2026",
+   "mo1": -4.97,
+   "mo1Text": "-4.97%",
+   "qtd": -3.67,
+   "qtdText": "-3.67%",
    "ytd": 15.09,
    "ytdText": "15.09%",
    "yr1": 19.55,
@@ -408,8 +408,8 @@
   ],
   "pageSize": 250,
   "totalRows": 1050,
-  "asOfDate": "2026-12-08",
-  "asOf": "Dec 08 2026",
+  "asOfDate": "2026-12-09",
+  "asOf": "Dec 09 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -421,8 +421,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4897,
-  "asOf": "Dec 09 2026",
+  "totalRows": 4898,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

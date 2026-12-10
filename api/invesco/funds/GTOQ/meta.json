@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$21.12",
-  "value": 21.116946,
+  "display": "$21.11",
+  "value": 21.109817,
   "asOfDate": "Dec 09 2026"
  },
  "marketPrice": {
-  "display": "$21.09",
-  "value": 21.089,
+  "display": "$21.12",
+  "value": 21.1211,
   "asOfDate": "Dec 09 2026"
  },
  "premiumDiscount": {
-  "display": "-0.13%",
-  "value": -0.13
+  "display": "0.05%",
+  "value": 0.05
  },
  "aum": {
   "display": "$102.80 M",
@@ -49,24 +49,24 @@
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 7.39,
-  "dividendYieldText": "7.39%",
+  "dividendYield": 7.4,
+  "dividendYieldText": "7.40%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 8.87,
-  "secYield": 8.87,
-  "secYieldText": "8.87%",
+  "secYield": 8.89,
+  "secYieldText": "8.89%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 09 2026",
-   "mo1": -1.54,
-   "mo1Text": "-1.54%",
-   "qtd": -0.75,
-   "qtdText": "-0.75%",
+   "priceReturnsAsOf": "Dec 10 2026",
+   "mo1": -1.91,
+   "mo1Text": "-1.91%",
+   "qtd": -1.13,
+   "qtdText": "-1.13%",
    "ytd": -0.01,
    "ytdText": "-0.01%",
    "yr1": 0.69,
@@ -393,8 +393,8 @@
   ],
   "pageSize": 250,
   "totalRows": 405,
-  "asOfDate": "2026-12-08",
-  "asOf": "Dec 08 2026",
+  "asOfDate": "2026-12-09",
+  "asOf": "Dec 09 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -403,8 +403,8 @@
    "history/002.json"
   ],
   "pageSize": 1000,
-  "totalRows": 1509,
-  "asOf": "Dec 09 2026",
+  "totalRows": 1510,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

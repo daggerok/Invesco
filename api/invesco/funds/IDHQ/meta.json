@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$43.19",
-  "value": 43.188304,
+  "display": "$43.29",
+  "value": 43.288554,
   "asOfDate": "Dec 09 2026"
  },
  "marketPrice": {
-  "display": "$43.24",
-  "value": 43.24,
+  "display": "$43.33",
+  "value": 43.33,
   "asOfDate": "Dec 09 2026"
  },
  "premiumDiscount": {
-  "display": "0.12%",
-  "value": 0.12
+  "display": "0.10%",
+  "value": 0.1
  },
  "aum": {
   "display": "$1,354.93 M",
@@ -49,24 +49,24 @@
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 1.97,
-  "dividendYieldText": "1.97%",
+  "dividendYield": 1.96,
+  "dividendYieldText": "1.96%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 1.07,
-  "secYield": 1.77,
-  "secYieldText": "1.77%",
+  "secYield": 1.76,
+  "secYieldText": "1.76%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 09 2026",
-   "mo1": -3.09,
-   "mo1Text": "-3.09%",
-   "qtd": 0.77,
-   "qtdText": "0.77%",
+   "priceReturnsAsOf": "Dec 10 2026",
+   "mo1": -5.75,
+   "mo1Text": "-5.75%",
+   "qtd": -2,
+   "qtdText": "-2.00%",
    "ytd": 23.39,
    "ytdText": "23.39%",
    "yr1": 26.46,
@@ -372,8 +372,8 @@
   ],
   "pageSize": 250,
   "totalRows": 200,
-  "asOfDate": "2026-12-08",
-  "asOf": "Dec 08 2026",
+  "asOfDate": "2026-12-09",
+  "asOf": "Dec 09 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -385,8 +385,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4905,
-  "asOf": "Dec 09 2026",
+  "totalRows": 4906,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
