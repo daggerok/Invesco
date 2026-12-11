@@ -3,7 +3,7 @@
  "name": "Invesco BulletShares 2028 Treasury Bond ETF",
  "listed": true,
  "category": "Fixed Income",
- "categoryPath": "Fixed Income, Target Maturity",
+ "categoryPath": "Fixed Income, Sovereign / Government",
  "source": {
   "fundPage": "https://www.invesco.com/us/en/financial-products/etfs/invesco-bulletshares-2028-treasury-bond-etf.html",
   "holdingsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138J338/holdings/fund?idType=cusip&productType=ETF",
@@ -31,12 +31,12 @@
  "nav": {
   "display": "$24.85",
   "value": 24.846901,
-  "asOfDate": "Dec 09 2026"
+  "asOfDate": "Dec 10 2026"
  },
  "marketPrice": {
   "display": "$24.86",
   "value": 24.865,
-  "asOfDate": "Dec 09 2026"
+  "asOfDate": "Dec 10 2026"
  },
  "premiumDiscount": {
   "display": "0.07%",
@@ -61,10 +61,10 @@
  "returns": {
   "derivedFrom": "adjusted market-price closes (Yahoo chart API), not official NAV returns",
   "monthEnd": {
-   "asOfDate": "Dec 09 2026",
-   "priceReturnsAsOf": "Dec 09 2026",
-   "mo1": 0.04,
-   "mo1Text": "0.04%",
+   "asOfDate": "Dec 10 2026",
+   "priceReturnsAsOf": "Dec 10 2026",
+   "mo1": 0.28,
+   "mo1Text": "0.28%",
    "qtd": 0.85,
    "qtdText": "0.85%",
    "ytd": null,
@@ -90,7 +90,7 @@
    "sinceInception": null
   },
   "returnsBasis": "derived from adjusted market-price closes (Yahoo chart API), estimates and not official NAV returns",
-  "performanceAsOf": "2026-12-09"
+  "performanceAsOf": "2026-12-10"
  },
  "distributions": {
   "frequency": "Monthly",
@@ -137,8 +137,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 127,
-  "asOf": "Dec 09 2026",
+  "totalRows": 128,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

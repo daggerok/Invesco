@@ -3,7 +3,7 @@
  "name": "Invesco U.S. Hybrid Bond ETF",
  "listed": true,
  "category": "Fixed Income",
- "categoryPath": "Fixed Income, Broad Fixed Income",
+ "categoryPath": "Fixed Income, Hybrid Securities",
  "source": {
   "fundPage": "https://www.invesco.com/us/en/financial-products/etfs/invesco-u-s-hybrid-bond-etf.html",
   "holdingsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138G391/holdings/fund?idType=cusip&productType=ETF",
@@ -31,12 +31,12 @@
  "nav": {
   "display": "$23.59",
   "value": 23.586455,
-  "asOfDate": "Dec 09 2026"
+  "asOfDate": "Dec 10 2026"
  },
  "marketPrice": {
   "display": "$23.69",
   "value": 23.686,
-  "asOfDate": "Dec 09 2026"
+  "asOfDate": "Dec 10 2026"
  },
  "premiumDiscount": {
   "display": "0.42%",
@@ -61,12 +61,12 @@
  "returns": {
   "derivedFrom": "adjusted market-price closes (Yahoo chart API), not official NAV returns",
   "monthEnd": {
-   "asOfDate": "Dec 09 2026",
-   "priceReturnsAsOf": "Dec 09 2026",
-   "mo1": -1,
-   "mo1Text": "-1.00%",
-   "qtd": 1.02,
-   "qtdText": "1.02%",
+   "asOfDate": "Dec 10 2026",
+   "priceReturnsAsOf": "Dec 10 2026",
+   "mo1": -1.09,
+   "mo1Text": "-1.09%",
+   "qtd": 0.6,
+   "qtdText": "0.60%",
    "ytd": null,
    "ytdText": "—",
    "yr1": null,
@@ -90,7 +90,7 @@
    "sinceInception": null
   },
   "returnsBasis": "derived from adjusted market-price closes (Yahoo chart API), estimates and not official NAV returns",
-  "performanceAsOf": "2026-12-09"
+  "performanceAsOf": "2026-12-10"
  },
  "distributions": {
   "frequency": "Monthly",
@@ -153,8 +153,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 199,
-  "asOf": "Dec 09 2026",
+  "totalRows": 200,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
