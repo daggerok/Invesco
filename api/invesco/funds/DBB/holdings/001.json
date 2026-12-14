@@ -17,17 +17,17 @@
    "Name": "Invesco Government & Agency Portfolio",
    "Ticker": "AGPXX",
    "Identifier": "825252885",
-   "Weight": "82.97242",
-   "Market Value": "219885225.93",
-   "Shares Held": "219885225.93",
+   "Weight": "81.388534",
+   "Market Value": "215678747.91",
+   "Shares Held": "215678747.91",
    "Asset Category": "Money Market Fund, Taxable"
   },
   {
    "Name": "LME Primary Aluminum Future",
    "Ticker": "-",
    "Identifier": "LAG27",
-   "Weight": "26.322524",
-   "Market Value": "69834430",
+   "Weight": "26.207226",
+   "Market Value": "69534712.5",
    "Shares Held": "1010",
    "Asset Category": "Commodity Future"
   },
@@ -35,8 +35,8 @@
    "Name": "LME Copper Future",
    "Ticker": "-",
    "Identifier": "LPH27",
-   "Weight": "21.001758",
-   "Market Value": "55718282",
+   "Weight": "20.662999",
+   "Market Value": "54824410",
    "Shares Held": "184",
    "Asset Category": "Commodity Future"
   },
@@ -44,8 +44,8 @@
    "Name": "COMEX Copper Future",
    "Ticker": "-",
    "Identifier": "HGK7",
-   "Weight": "20.706103",
-   "Market Value": "54933900",
+   "Weight": "20.381079",
+   "Market Value": "54076400",
    "Shares Held": "392",
    "Asset Category": "Commodity Future"
   },
@@ -53,17 +53,17 @@
    "Name": "CASH COLLATERAL",
    "Ticker": "-",
    "Identifier": "USDMTM",
-   "Weight": "17.88178",
-   "Market Value": "47440888.58",
-   "Shares Held": "47440888.58",
+   "Weight": "17.026069",
+   "Market Value": "45174671.13",
+   "Shares Held": "45174671.13",
    "Asset Category": "Currency Collateral"
   },
   {
    "Name": "LME Nickel Future",
    "Ticker": "-",
    "Identifier": "LNU7",
-   "Weight": "9.596455",
-   "Market Value": "25459677",
+   "Weight": "9.525217",
+   "Market Value": "25272923.4",
    "Shares Held": "270",
    "Asset Category": "Commodity Future"
   },
@@ -71,8 +71,8 @@
    "Name": "LME Zinc Future",
    "Ticker": "-",
    "Identifier": "LXH7",
-   "Weight": "7.711007",
-   "Market Value": "20457528",
+   "Weight": "7.762439",
+   "Market Value": "20595806",
    "Shares Held": "238",
    "Asset Category": "Commodity Future"
   },
@@ -80,10 +80,19 @@
    "Name": "LME Lead Future",
    "Ticker": "-",
    "Identifier": "LLH7",
-   "Weight": "5.082853",
-   "Market Value": "13484958",
+   "Weight": "4.98741",
+   "Market Value": "13232920.5",
    "Shares Held": "282",
    "Asset Category": "Commodity Future"
+  },
+  {
+   "Name": "CASH & EQUIVALENTS",
+   "Ticker": "-",
+   "Identifier": "CASHUSD00",
+   "Weight": "1.585397",
+   "Market Value": "4206478.02",
+   "Shares Held": "4206478.02",
+   "Asset Category": "Currency"
   },
   {
    "Name": "CONTRA FUTURE LME PRI ALUM FUTR DEC26LAZ26",
@@ -104,20 +113,11 @@
    "Asset Category": "Commodity Future"
   },
   {
-   "Name": "CASH & EQUIVALENTS",
-   "Ticker": "-",
-   "Identifier": "CASHUSD00",
-   "Weight": "-0.8542",
-   "Market Value": "-2266217.45",
-   "Shares Held": "-2266217.45",
-   "Asset Category": "Currency"
-  },
-  {
    "Name": "CONTRA FUTURE LME LEAD FUTURE MAR27LLH7",
    "Ticker": "-",
    "Identifier": "LLH7",
-   "Weight": "-5.082853",
-   "Market Value": "-13484958",
+   "Weight": "-4.98741",
+   "Market Value": "-13232920.5",
    "Shares Held": "-282",
    "Asset Category": "Synthetic Cash"
   },
@@ -125,8 +125,8 @@
    "Name": "CONTRA FUTURE LME ZINC FUTURE MAR27LXH7",
    "Ticker": "-",
    "Identifier": "LXH7",
-   "Weight": "-7.711007",
-   "Market Value": "-20457528",
+   "Weight": "-7.762439",
+   "Market Value": "-20595806",
    "Shares Held": "-238",
    "Asset Category": "Synthetic Cash"
   },
@@ -134,8 +134,8 @@
    "Name": "CONTRA FUTURE LME NICKEL FUTURE SEP27LNU7",
    "Ticker": "-",
    "Identifier": "LNU7",
-   "Weight": "-9.596455",
-   "Market Value": "-25459677",
+   "Weight": "-9.525217",
+   "Market Value": "-25272923.4",
    "Shares Held": "-270",
    "Asset Category": "Synthetic Cash"
   },
@@ -143,8 +143,8 @@
    "Name": "CONTRA FUTURE COPPER FUTURE MAY27HGK7 COMB",
    "Ticker": "-",
    "Identifier": "HGK7",
-   "Weight": "-20.706103",
-   "Market Value": "-54933900",
+   "Weight": "-20.381079",
+   "Market Value": "-54076400",
    "Shares Held": "-392",
    "Asset Category": "Synthetic Cash"
   },
@@ -152,8 +152,8 @@
    "Name": "CONTRA FUTURE LME COPPER FUTURE MAR27LPH27",
    "Ticker": "-",
    "Identifier": "LPH27",
-   "Weight": "-21.001758",
-   "Market Value": "-55718282",
+   "Weight": "-20.662999",
+   "Market Value": "-54824410",
    "Shares Held": "-184",
    "Asset Category": "Synthetic Cash"
   },
@@ -161,8 +161,8 @@
    "Name": "CONTRA FUTURE LME PRI ALUM FUTR FEB27LAG27",
    "Ticker": "-",
    "Identifier": "LAG27",
-   "Weight": "-26.322524",
-   "Market Value": "-69834430",
+   "Weight": "-26.207226",
+   "Market Value": "-69534712.5",
    "Shares Held": "-1010",
    "Asset Category": "Synthetic Cash"
   },
@@ -171,7 +171,7 @@
    "Ticker": "-",
    "Identifier": "-",
    "Weight": "",
-   "Market Value": "243041.28",
+   "Market Value": "266586.93",
    "Shares Held": "0",
    "Asset Category": "Currency"
   }
