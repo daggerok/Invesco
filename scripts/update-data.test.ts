@@ -77,6 +77,7 @@ import {
   readConfig,
   resolveControls,
   runtimeControls,
+  cliFlags, CLI_FLAGS_HELP,
 } from './update-data';
 
 // ---------------------------------------------------------------------------
@@ -328,6 +329,7 @@ describe('controls', () => {
     expect(resolveControls({ HISTORY_PAGE_SIZE: 5 }, {}, {}, { HISTORICAL_PAGE_SIZE: '9' }).HISTORY_PAGE_SIZE).toBe('9');
     expect(resolveControls({ SKIP_YAHOO: 'false' }, {}, {}, { INVESCO_SKIP_YAHOO: 'true' }).SKIP_YAHOO).toBe('true');
   });
+  test('cli flags set their env vars', () => { expect(cliFlags(['-l', '3', '-p', '2']).env).toEqual({ MAX_FETCHES: '3', CONCURRENCY: '2' }); expect(CLI_FLAGS_HELP).toContain('--limit'); expect(CLI_FLAGS_HELP).toContain('for tests'); });
 });
 
 describe('controls 2', () => {
