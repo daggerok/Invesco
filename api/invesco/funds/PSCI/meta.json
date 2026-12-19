@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$157.04",
-  "value": 157.040061,
-  "asOfDate": "Dec 15 2026"
+  "display": "$158.53",
+  "value": 158.528397,
+  "asOfDate": "Dec 17 2026"
  },
  "marketPrice": {
-  "display": "$157.30",
-  "value": 157.2957,
-  "asOfDate": "Dec 15 2026"
+  "display": "$158.63",
+  "value": 158.6282,
+  "asOfDate": "Dec 17 2026"
  },
  "premiumDiscount": {
-  "display": "0.16%",
-  "value": 0.16
+  "display": "0.06%",
+  "value": 0.06
  },
  "aum": {
-  "display": "$225.92 M",
-  "value": 225919883.82,
-  "asOfDate": "Dec 15 2026",
+  "display": "$236.21 M",
+  "value": 236207311.89,
+  "asOfDate": "Dec 17 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -53,20 +53,20 @@
   "dividendYieldText": "0.54%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 0.53,
-  "secYield": 0.53,
-  "secYieldText": "0.53%",
+  "distributionRate": 0.52,
+  "secYield": 0.54,
+  "secYieldText": "0.54%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 14 2026",
-   "mo1": -4.61,
-   "mo1Text": "-4.61%",
-   "qtd": -2.52,
-   "qtdText": "-2.52%",
+   "priceReturnsAsOf": "Dec 17 2026",
+   "mo1": -2.27,
+   "mo1Text": "-2.27%",
+   "qtd": -1.69,
+   "qtdText": "-1.69%",
    "ytd": 8.14,
    "ytdText": "8.14%",
    "yr1": 8.93,
@@ -364,8 +364,8 @@
   ],
   "pageSize": 250,
   "totalRows": 103,
-  "asOfDate": "2026-12-14",
-  "asOf": "Dec 14 2026",
+  "asOfDate": "2026-12-17",
+  "asOf": "Dec 17 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -377,8 +377,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4199,
-  "asOf": "Dec 14 2026",
+  "totalRows": 4202,
+  "asOf": "Dec 17 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

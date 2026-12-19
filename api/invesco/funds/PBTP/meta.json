@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$25.67",
-  "value": 25.669022,
-  "asOfDate": "Dec 15 2026"
+  "display": "$25.65",
+  "value": 25.6464,
+  "asOfDate": "Dec 17 2026"
  },
  "marketPrice": {
-  "display": "$25.68",
-  "value": 25.685,
-  "asOfDate": "Dec 15 2026"
+  "display": "$25.66",
+  "value": 25.655,
+  "asOfDate": "Dec 17 2026"
  },
  "premiumDiscount": {
-  "display": "0.06%",
-  "value": 0.06
+  "display": "0.03%",
+  "value": 0.03
  },
  "aum": {
-  "display": "$263.88 M",
-  "value": 263877573.11,
-  "asOfDate": "Dec 15 2026",
+  "display": "$263.65 M",
+  "value": 263645019.17,
+  "asOfDate": "Dec 17 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -54,17 +54,17 @@
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.25,
-  "secYield": 8.18,
-  "secYieldText": "8.18%",
+  "secYield": 7.32,
+  "secYieldText": "7.32%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 14 2026",
-   "mo1": 0.39,
-   "mo1Text": "0.39%",
+   "priceReturnsAsOf": "Dec 18 2026",
+   "mo1": 0.35,
+   "mo1Text": "0.35%",
    "qtd": 0.63,
    "qtdText": "0.63%",
    "ytd": 1.91,
@@ -240,8 +240,8 @@
   ],
   "pageSize": 250,
   "totalRows": 29,
-  "asOfDate": "2026-12-14",
-  "asOf": "Dec 14 2026",
+  "asOfDate": "2026-12-17",
+  "asOf": "Dec 17 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -251,8 +251,8 @@
    "history/003.json"
   ],
   "pageSize": 1000,
-  "totalRows": 2318,
-  "asOf": "Dec 14 2026",
+  "totalRows": 2322,
+  "asOf": "Dec 18 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
