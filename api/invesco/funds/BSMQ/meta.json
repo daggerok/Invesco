@@ -3,7 +3,7 @@
  "name": "Invesco BulletShares 2026 Municipal Bond ETF",
  "listed": true,
  "category": "Fixed Income",
- "categoryPath": "Fixed Income, Municipal",
+ "categoryPath": "Fixed Income, Municipal Bonds",
  "source": {
   "fundPage": "https://www.invesco.com/us/en/financial-products/etfs/invesco-bulletshares-2026-municipal-bond-etf.html",
   "holdingsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138J510/holdings/fund?idType=cusip&productType=ETF",
@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$23.50",
-  "value": 23.50361,
-  "asOfDate": "Dec 08 2026"
+  "display": "$23.44",
+  "value": 23.439566,
+  "asOfDate": "Dec 16 2026"
  },
  "marketPrice": {
-  "display": "$23.45",
-  "value": 23.455,
-  "asOfDate": "Dec 08 2026"
+  "display": "$23.39",
+  "value": 23.395,
+  "asOfDate": "Dec 16 2026"
  },
  "premiumDiscount": {
-  "display": "-0.21%",
-  "value": -0.21
+  "display": "-0.19%",
+  "value": -0.19
  },
  "aum": {
   "display": "$294.81 M",
@@ -49,13 +49,13 @@
   "source": "previous run"
  },
  "yields": {
-  "dividendYield": 2.74,
-  "dividendYieldText": "2.74%",
+  "dividendYield": 2.8,
+  "dividendYieldText": "2.80%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 2.36,
-  "secYield": 2.18,
-  "secYieldText": "2.18%",
+  "distributionRate": 0.66,
+  "secYield": 1.63,
+  "secYieldText": "1.63%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
@@ -449,12 +449,14 @@
  "holdings": {
   "pages": [
    "holdings/001.json",
-   "holdings/002.json"
+   "holdings/002.json",
+   "holdings/003.json",
+   "holdings/004.json"
   ],
   "pageSize": 250,
-  "totalRows": 451,
-  "asOfDate": "2026-12-08",
-  "asOf": "Dec 08 2026",
+  "totalRows": 804,
+  "asOfDate": "2026-11-30",
+  "asOf": "Nov 30 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
