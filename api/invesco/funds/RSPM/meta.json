@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$37.15",
-  "value": 37.148829,
-  "asOfDate": "Dec 18 2026"
+  "display": "$37.01",
+  "value": 37.011188,
+  "asOfDate": "Dec 21 2026"
  },
  "marketPrice": {
-  "display": "$37.16",
-  "value": 37.16,
-  "asOfDate": "Dec 18 2026"
+  "display": "$37.02",
+  "value": 37.0239,
+  "asOfDate": "Dec 21 2026"
  },
  "premiumDiscount": {
   "display": "0.03%",
   "value": 0.03
  },
  "aum": {
-  "display": "$178.69 M",
-  "value": 178685869.19,
-  "asOfDate": "Dec 18 2026",
+  "display": "$178.02 M",
+  "value": 178023816.46,
+  "asOfDate": "Dec 21 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -63,10 +63,10 @@
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
    "priceReturnsAsOf": "Dec 21 2026",
-   "mo1": 0.46,
-   "mo1Text": "0.46%",
-   "qtd": -0.11,
-   "qtdText": "-0.11%",
+   "mo1": 1.4,
+   "mo1Text": "1.40%",
+   "qtd": 0.82,
+   "qtdText": "0.82%",
    "ytd": 17.66,
    "ytdText": "17.66%",
    "yr1": 19.99,
@@ -411,6 +411,10 @@
    [
     "09/21/2026",
     "0.179"
+   ],
+   [
+    "12/21/2026",
+    "0.339"
    ]
   ]
  },
@@ -419,9 +423,9 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 27,
-  "asOfDate": "2026-12-18",
-  "asOf": "Dec 18 2026",
+  "totalRows": 26,
+  "asOfDate": "2026-12-21",
+  "asOf": "Dec 21 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
