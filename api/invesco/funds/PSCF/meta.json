@@ -31,12 +31,12 @@
  "nav": {
   "display": "$57.14",
   "value": 57.140293,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
   "display": "$57.13",
   "value": 57.1291,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
   "display": "-0.02%",
@@ -45,28 +45,28 @@
  "aum": {
   "display": "$23.43 M",
   "value": 23427519.99,
-  "asOfDate": "Dec 23 2026",
+  "asOfDate": "Dec 24 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 3.05,
-  "dividendYieldText": "3.05%",
+  "dividendYield": 3.03,
+  "dividendYieldText": "3.03%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 4.44,
-  "secYield": 3.31,
-  "secYieldText": "3.31%",
+  "distributionRate": 4.41,
+  "secYield": 3.28,
+  "secYieldText": "3.28%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": -6.02,
-   "mo1Text": "-6.02%",
-   "qtd": -5.19,
-   "qtdText": "-5.19%",
+   "priceReturnsAsOf": "Dec 24 2026",
+   "mo1": -5.25,
+   "mo1Text": "-5.25%",
+   "qtd": -4.41,
+   "qtdText": "-4.41%",
    "ytd": 9.42,
    "ytdText": "9.42%",
    "yr1": 10.86,
@@ -376,8 +376,8 @@
   ],
   "pageSize": 250,
   "totalRows": 162,
-  "asOfDate": "2026-12-22",
-  "asOf": "Dec 22 2026",
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -389,8 +389,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4206,
-  "asOf": "Dec 23 2026",
+  "totalRows": 4207,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

@@ -29,23 +29,23 @@
   }
  },
  "nav": {
-  "display": "$106.38",
-  "value": 106.38141,
-  "asOfDate": "Dec 23 2026"
+  "display": "$106.46",
+  "value": 106.463474,
+  "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
-  "display": "$106.40",
-  "value": 106.4,
-  "asOfDate": "Dec 23 2026"
+  "display": "$106.44",
+  "value": 106.435,
+  "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
-  "display": "0.02%",
-  "value": 0.02
+  "display": "-0.03%",
+  "value": -0.03
  },
  "aum": {
   "display": "$569.58 M",
   "value": 569580120.41,
-  "asOfDate": "Dec 23 2026",
+  "asOfDate": "Dec 24 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
@@ -54,19 +54,19 @@
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 2.09,
-  "secYield": 2.03,
-  "secYieldText": "2.03%",
+  "secYield": 2,
+  "secYieldText": "2.00%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": 4.09,
-   "mo1Text": "4.09%",
-   "qtd": -2.76,
-   "qtdText": "-2.76%",
+   "priceReturnsAsOf": "Dec 24 2026",
+   "mo1": 5.16,
+   "mo1Text": "5.16%",
+   "qtd": -1.75,
+   "qtdText": "-1.75%",
    "ytd": 37.33,
    "ytdText": "37.33%",
    "yr1": 34.6,
@@ -420,8 +420,8 @@
   ],
   "pageSize": 250,
   "totalRows": 25,
-  "asOfDate": "2026-12-22",
-  "asOf": "Dec 22 2026",
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -434,8 +434,8 @@
    "history/006.json"
   ],
   "pageSize": 1000,
-  "totalRows": 5063,
-  "asOf": "Dec 23 2026",
+  "totalRows": 5064,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

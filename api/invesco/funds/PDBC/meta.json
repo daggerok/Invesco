@@ -31,12 +31,12 @@
  "nav": {
   "display": "$10.78",
   "value": 10.780205,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
   "display": "$10.82",
   "value": 10.82,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
   "display": "0.37%",
@@ -45,28 +45,28 @@
  "aum": {
   "display": "$4,239.90 M",
   "value": 4239897643.58,
-  "asOfDate": "Dec 23 2026",
+  "asOfDate": "Dec 24 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 62.38,
-  "dividendYieldText": "62.38%",
+  "dividendYield": 62.84,
+  "dividendYieldText": "62.84%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 21.06,
-  "secYield": 3.99,
-  "secYieldText": "3.99%",
+  "distributionRate": 21.22,
+  "secYield": 3.91,
+  "secYieldText": "3.91%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": 0.93,
-   "mo1Text": "0.93%",
-   "qtd": -10.58,
-   "qtdText": "-10.58%",
+   "priceReturnsAsOf": "Dec 24 2026",
+   "mo1": 0.28,
+   "mo1Text": "0.28%",
+   "qtd": -11.16,
+   "qtdText": "-11.16%",
    "ytd": 32,
    "ytdText": "32.00%",
    "yr1": 33.06,
@@ -160,8 +160,8 @@
   ],
   "pageSize": 250,
   "totalRows": 3,
-  "asOfDate": "2026-12-22",
-  "asOf": "Dec 22 2026",
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -172,8 +172,8 @@
    "history/004.json"
   ],
   "pageSize": 1000,
-  "totalRows": 3049,
-  "asOf": "Dec 23 2026",
+  "totalRows": 3050,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

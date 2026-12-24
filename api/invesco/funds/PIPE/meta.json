@@ -31,12 +31,12 @@
  "nav": {
   "display": "$30.04",
   "value": 30.042378,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
   "display": "$30.11",
   "value": 30.115,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
   "display": "0.24%",
@@ -45,28 +45,28 @@
  "aum": {
   "display": "$66.39 M",
   "value": 66393684.95,
-  "asOfDate": "Dec 23 2026",
+  "asOfDate": "Dec 24 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 3.94,
-  "dividendYieldText": "3.94%",
+  "dividendYield": 3.93,
+  "dividendYieldText": "3.93%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 1.34,
-  "secYield": 3.76,
-  "secYieldText": "3.76%",
+  "distributionRate": 1.33,
+  "secYield": 3.74,
+  "secYieldText": "3.74%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": 8.93,
-   "mo1Text": "8.93%",
-   "qtd": 5.98,
-   "qtdText": "5.98%",
+   "priceReturnsAsOf": "Dec 24 2026",
+   "mo1": 10.09,
+   "mo1Text": "10.09%",
+   "qtd": 7.11,
+   "qtdText": "7.11%",
    "ytd": 24.48,
    "ytdText": "24.48%",
    "yr1": 24.69,
@@ -196,8 +196,8 @@
   ],
   "pageSize": 250,
   "totalRows": 29,
-  "asOfDate": "2026-12-22",
-  "asOf": "Dec 22 2026",
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -205,8 +205,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 462,
-  "asOf": "Dec 23 2026",
+  "totalRows": 463,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

@@ -31,12 +31,12 @@
  "nav": {
   "display": "$12.15",
   "value": 12.145761,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
   "display": "$12.15",
   "value": 12.15,
-  "asOfDate": "Dec 23 2026"
+  "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
   "display": "0.03%",
@@ -45,28 +45,28 @@
  "aum": {
   "display": "$604.86 M",
   "value": 604858900.27,
-  "asOfDate": "Dec 23 2026",
+  "asOfDate": "Dec 24 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 7.2,
-  "dividendYieldText": "7.20%",
+  "dividendYield": 7.22,
+  "dividendYieldText": "7.22%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
-  "distributionRate": 7.15,
-  "secYield": 6.92,
-  "secYieldText": "6.92%",
+  "distributionRate": 7.16,
+  "secYield": 6.94,
+  "secYieldText": "6.94%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": -1.38,
-   "mo1Text": "-1.38%",
-   "qtd": -3.42,
-   "qtdText": "-3.42%",
+   "priceReturnsAsOf": "Dec 24 2026",
+   "mo1": -1.06,
+   "mo1Text": "-1.06%",
+   "qtd": -3.1,
+   "qtdText": "-3.10%",
    "ytd": -6.54,
    "ytdText": "-6.54%",
    "yr1": -6.2,
@@ -1068,8 +1068,8 @@
   ],
   "pageSize": 250,
   "totalRows": 99,
-  "asOfDate": "2026-12-22",
-  "asOf": "Dec 22 2026",
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -1082,8 +1082,8 @@
    "history/006.json"
   ],
   "pageSize": 1000,
-  "totalRows": 5046,
-  "asOf": "Dec 23 2026",
+  "totalRows": 5047,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
