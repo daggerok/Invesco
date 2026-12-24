@@ -71,7 +71,7 @@ Each fund carries a derived `metrics` object that powers the catalog columns sha
 - `siAnn` - since-inception annualized -> *SI Ann.*; a published since-inception of exactly `0.00` is the provider's placeholder and is stored as `null`. A fund younger than one year at the table date has `null`: invesco.com publishes its since-inception figure cumulative, not annualized. A derived `siAnn` (no official figure) needs at least one year of adjusted closes starting at Yahoo's first trade date, so a `HISTORY_RANGE=Ny` window never fills it
 - A fund younger than a horizon publishes no return for it, official or derived: no 1-year or since-inception figure before the first anniversary of its inception (calendar anniversary, inclusive), no 3, 5 or 10-year one before those anniversaries; an unknown inception date keeps the value
 - Dates are read as plain calendar text (U.S. `MM/DD/YYYY`, ISO and month-name dates), never through the local time zone, so a local run publishes the same days as CI
-- `dividendYield` - official trailing 12-month distribution rate; when Invesco publishes none, an indicated yield (latest distribution x frequency / price) that is an estimate
+- `dividendYield` - official trailing 12-month distribution rate; when Invesco publishes none, an indicated yield (regular distributions of a year / last close) that is an estimate
 - `dividendYieldBasis` - short code of the definition behind `dividendYield`, `null` exactly when `dividendYield` is `null`; a retained yield keeps its code (see the table below)
 - `secYield` - official 30-day SEC yield when published; unavailable values stay `null` and are never shown as 0
 - Swing metrics (shared `swing` block, the formulas of the Stocks feed) from the split-adjusted, not dividend-adjusted daily `Close` column of the published history, with the last close as the price; `null` (never `0`) when the history is too short:
@@ -107,7 +107,7 @@ Each fund carries a derived `metrics` object that powers the catalog columns sha
 | Code | Meaning here |
 | --- | --- |
 | `official-trailing-12m` | `twelveMonthDistributionRate` of the invesco.com yields endpoint (trailing 12-month distribution rate), also when retained from the published feed |
-| `indicated` | updater estimate: latest Yahoo distribution x inferred payments per year / market price, used when invesco.com publishes no 12-month rate |
+| `indicated` | updater estimate: regular distributions of a year / last close, used when invesco.com publishes no 12-month rate |
 | `official-distribution-rate`, `official-other`, `computed-trailing-12m` | standard codes this feed does not emit today (`distributionYield` is kept only as `distributionRate` in `meta.json`) |
 
 Both fields are the last two keys of every `metrics` object and are repeated at the end of the `returns` block in each fund's `meta.json`. The `monthEnd.asOfDate` of that block carries the same official date; `mo1` and `qtd` are always derived from Yahoo closes up to `monthEnd.priceReturnsAsOf` (later than the official month end), so they are not month-end figures. `quarterEnd` has the same keys as `monthEnd` with `null` figures: the fund API serves only the monthly table.
