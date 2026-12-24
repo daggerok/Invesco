@@ -30,17 +30,17 @@
  },
  "nav": {
   "display": "$24.44",
-  "value": 24.44319,
-  "asOfDate": "Dec 22 2026"
+  "value": 24.442582,
+  "asOfDate": "Dec 23 2026"
  },
  "marketPrice": {
-  "display": "$24.48",
-  "value": 24.475,
-  "asOfDate": "Dec 22 2026"
+  "display": "$24.45",
+  "value": 24.4546,
+  "asOfDate": "Dec 23 2026"
  },
  "premiumDiscount": {
-  "display": "0.13%",
-  "value": 0.13
+  "display": "0.05%",
+  "value": 0.05
  },
  "aum": {
   "display": "—",
@@ -49,10 +49,10 @@
   "source": "previous run"
  },
  "yields": {
-  "dividendYield": 4.76,
-  "dividendYieldText": "4.76%",
+  "dividendYield": 2.31,
+  "dividendYieldText": "2.31%",
   "dividendYieldBasis": "indicated",
-  "dividendYieldKind": "indicated (latest distribution x inferred frequency / market price)",
+  "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
   "distributionRate": 4.75,
   "secYield": 4.79,
   "secYieldText": "4.79%",
@@ -63,8 +63,8 @@
   "monthEnd": {
    "asOfDate": "Dec 23 2026",
    "priceReturnsAsOf": "Dec 23 2026",
-   "mo1": -0.24,
-   "mo1Text": "-0.24%",
+   "mo1": -0.16,
+   "mo1Text": "-0.16%",
    "qtd": 1.71,
    "qtdText": "1.71%",
    "ytd": null,
@@ -141,7 +141,7 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 136,
+  "totalRows": 137,
   "asOf": "Dec 23 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
