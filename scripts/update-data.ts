@@ -1034,12 +1034,16 @@ export const CLOSED_FUNDS: ClosedFund[] = [
   { ticker: 'BSCO', closed: '2024-12-13', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312524267881/d941760d497.htm' },
   // matured: BulletShares 2025 funds, last trading day 2025-12-15, terminated 2025-12-17 (497 supplement of 2025-12-01)
   { ticker: 'BSCP', closed: '2025-12-15', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312525303852/d16519d497.htm' },
+  // matured: BulletShares 2026 funds, last trading day 2026-12-16, terminated 2026-12-18 (497 supplement of 2026-12-01)
+  { ticker: 'BSCQ', closed: '2026-12-16', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312526483746/d181055d497.htm' },
   { ticker: 'BSJM', closed: '2022-12-15', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312522295846/d427902d497.htm' },
   { ticker: 'BSJO', closed: '2024-12-13', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312524267881/d941760d497.htm' },
   { ticker: 'BSJP', closed: '2025-12-15', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312525303852/d16519d497.htm' },
+  { ticker: 'BSJQ', closed: '2026-12-16', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312526483746/d181055d497.htm' },
   { ticker: 'BSMM', closed: '2022-12-15', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312522295846/d427902d497.htm' },
   { ticker: 'BSMO', closed: '2024-12-13', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312524267881/d941760d497.htm' },
   { ticker: 'BSMP', closed: '2025-12-15', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312525303852/d16519d497.htm' },
+  { ticker: 'BSMQ', closed: '2026-12-16', source: 'https://www.sec.gov/Archives/edgar/data/1657201/000119312526483746/d181055d497.htm' },
   // liquidated: last trading day 2026-02-23, liquidation payment on or about 2026-02-25 (497 supplement of 2025-12-19)
   { ticker: 'GBLD', closed: '2026-02-23', source: 'https://www.sec.gov/Archives/edgar/data/1378872/000119312525326792/d48091d497.htm' },
   { ticker: 'IVRA', closed: '2026-02-23', source: 'https://www.sec.gov/Archives/edgar/data/1418144/000119312525326782/d11942d497.htm' },
@@ -1049,6 +1053,23 @@ export const CLOSED_FUNDS: ClosedFund[] = [
   { ticker: 'SPMV', closed: '2026-02-23', source: 'https://www.sec.gov/Archives/edgar/data/1378872/000119312525326792/d48091d497.htm' },
   { ticker: 'XRLV', closed: '2026-02-23', source: 'https://www.sec.gov/Archives/edgar/data/1378872/000119312525326792/d48091d497.htm' },
 ];
+/** Inception dates of closed funds as this feed published them before Yahoo's last trading day replaced them (first version of index.json, commit 888948ea9). */
+const CLOSED_INCEPTION: Record<string, string> = {
+  BLKC: 'Oct 07 2021', BSCP: 'Oct 07 2015', BSJP: 'Sep 27 2017', BSMP: 'Sep 25 2019', GBLD: 'Apr 22 2021',
+  IVRA: 'Dec 22 2020', QQJG: 'Oct 27 2021', SPMV: 'Jul 13 2017', XRLV: 'Apr 09 2015',
+};
+
+/**
+ * The published row of a closed fund without an inception date taken from Yahoo (review B-30): for a closed fund Yahoo serves one
+ * row, its last trading day, so BSCP showed 2025-12-15. No fund starts within a month of its own closing: such a date gives way
+ * to the known one (CLOSED_INCEPTION) or to "—".
+ */
+export function withoutClosedInception(row: JsonRecord, list: ReadonlyArray<ClosedFund>): JsonRecord {
+  const fund = closedFund(list, row.ticker), start = calendarIso(row.inceptionDate);
+  if (!fund || !start || Date.parse(start) < Date.parse(fund.closed) - 31 * 86_400_000) return row;
+  return { ...row, inceptionDate: CLOSED_INCEPTION[fund.ticker] ?? '—' };
+}
+
 /** A fund the issuer renamed to a new ticker (same CUSIP, same SEC series), confirmed from an SEC filing (`source`). */
 export type RenamedFund = { ticker: string; renamedTo: string; renamed: string; source: string };
 /**
@@ -2705,7 +2726,7 @@ async function processFund(
     asOfDate: fund.asOfDate ? formatEdgarDate(fund.asOfDate) : (previous.asOfDate || '—'),
     inceptionDate: fund.inception
       ? formatEdgarDate(fund.inception)
-      : firstTradeDate
+      : firstTradeDate && !closedFund(CLOSED_FUNDS, ticker)
         ? formatEpochDate(firstTradeDate)
         : (previous.inceptionDate || '—'),
     exchange: normalizeExchange(fund.exchange || exchangeName || (previous.exchange || '')),
@@ -2997,7 +3018,7 @@ export async function runUpdater(config: UpdaterConfig): Promise<void> {
     if (!row) continue;
     const hasMeta = typeof (await readPreviousMeta(fund.ticker)).ticker === 'string';
     const kept = hasMeta || row.dataFile == null ? row : { ...row, dataFile: null };
-    keptFromPrevious.push(withYieldBasis(kept, hasMeta ? ((await readPreviousMeta(fund.ticker)).yields as JsonRecord | undefined) : undefined));
+    keptFromPrevious.push(withYieldBasis(withoutClosedInception(kept, CLOSED_FUNDS), hasMeta ? ((await readPreviousMeta(fund.ticker)).yields as JsonRecord | undefined) : undefined));
   }
   // the 52-week range and the swing metrics of every row from its published history pages (shared range-52w and swing blocks),
   // the dividend and the benchmark metrics, the price ranges of ranges.json and the candles of candles.json from one Yahoo daily chart per fund this run updated (shared dividends,
