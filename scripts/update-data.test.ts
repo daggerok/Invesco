@@ -56,6 +56,7 @@ import {
   HOLDINGS_GUARD_RELAX,
   CLOSED_FUNDS,
   closedFund,
+  withoutClosedInception,
   RENAMED_FUNDS,
   renamedFund,
   mergeWindowedChart,
@@ -1187,6 +1188,16 @@ describe('pipeline 2', () => {
     // older distributions stay
     const kept = mergeWindowedChart({ ...chart, days: [day('2026-01-05', 42)] }, published, [['01/02/2026', '0.5']]);
     expect<unknown[]>([kept?.days.length, kept?.dividends]).toEqual([2, [{ epoch: Date.UTC(2026, 0, 2) / 1000, amount: 0.5 }]]);
+  });
+
+  test('the last trading day of a closed fund is never its inception date (BSCP), a real one stays', () => {
+    const list = ['BSCP', 'ZZZ'].map((ticker) => ({ ticker, closed: '2025-12-15', source: 'https://www.sec.gov/x.htm' }));
+    const row = (ticker: string, inceptionDate: string) => ({ ticker, inceptionDate, nav: '—' });
+    expect(withoutClosedInception(row('BSCP', 'Dec 15 2025'), list)).toEqual(row('BSCP', 'Oct 07 2015'));
+    expect(withoutClosedInception(row('ZZZ', 'Dec 12 2025'), list)).toEqual(row('ZZZ', '—'));
+    for (const kept of [row('BSCP', 'Oct 07 2015'), row('BSCP', '—'), row('QQQ', 'Dec 15 2025')]) expect(withoutClosedInception(kept, list)).toBe(kept);
+    // every real entry of the list is well-formed
+    for (const fund of CLOSED_FUNDS) expect(closedFund(CLOSED_FUNDS, fund.ticker)).toEqual(fund);
   });
 
   test('a closed fund is never fetched or reported failed: its files stay as published, its index row says closed, a rerun writes nothing', async () => {
