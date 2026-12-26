@@ -2619,7 +2619,21 @@ async function processFund(
   // fresher value and the published one the last resort.
   const nav = official?.prices?.nav ?? navFromChart ?? fund.nav;
   const price = official?.prices?.close ?? priceFromChart ?? fund.close;
-  const premiumDiscount = nav && price ? round(((price - nav) / nav) * 100, 2) : fund.premiumDiscount;
+  // Each value carries its own date (Yahoo's navPrice has none); a premium or discount needs both from one day.
+  // Two published values keep the published premium.
+  const freshNav = official?.prices?.nav ?? navFromChart;
+  const freshPrice = official?.prices?.close ?? priceFromChart;
+  const navDate = official?.prices?.nav != null
+    ? official.prices.asOfDate
+    : navFromChart != null ? null : calendarIso(fund.asOfDate ?? previous.asOfDate);
+  const priceDate = official?.prices?.close != null
+    ? official.prices.asOfDate
+    : priceFromChart != null
+      ? (marketTime ? epochToIsoDate(marketTime) : null)
+      : calendarIso((previousMeta.marketPrice as JsonRecord | undefined)?.asOfDate);
+  const premiumDiscount = freshNav == null && freshPrice == null
+    ? fund.premiumDiscount
+    : nav && price && navDate && navDate === priceDate ? round(((price - nav) / nav) * 100, 2) : null;
   // Fresh invesco.com net assets win; when invesco.com has none, the N-PORT-P
   // net assets of the filing we just parsed are the authoritative number.
   const nportTotal = holdingsEdgar ? holdingsEdgar.positions.reduce((sum, position) => sum + (position.value ?? 0), 0) : 0;
@@ -2627,7 +2641,6 @@ async function processFund(
   const catalogNetAssets = official?.prices?.netAssets ?? null;
   const netAssets = catalogNetAssets ?? nportNetAssets ?? fund.netAssets ?? numberOrNull(previous.aumValue);
   const returnsData = returnsBlock(derived, fund.returns, fund.returnsAsOf, previous, derivedCloseSource, officialLive);
-  const asOfLabel = fund.asOfDate ? formatEdgarDate(fund.asOfDate) : marketTime ? formatEpochDate(marketTime) : '—';
 
   const apiCusip = supersededBy ? '' : fund.cusip;
   const meta: JsonRecord = {
@@ -2656,8 +2669,8 @@ async function processFund(
       value: fund.ter,
       gross: fund.terGross === null ? null : { display: `${fund.terGross}%`, value: fund.terGross },
     },
-    nav: { display: nav === null ? '—' : `$${nav.toFixed(2)}`, value: nav, asOfDate: asOfLabel },
-    marketPrice: { display: price === null ? '—' : `$${price.toFixed(2)}`, value: price, asOfDate: asOfLabel },
+    nav: { display: nav === null ? '—' : `$${nav.toFixed(2)}`, value: nav, asOfDate: navDate ? formatEdgarDate(navDate) : '—' },
+    marketPrice: { display: price === null ? '—' : `$${price.toFixed(2)}`, value: price, asOfDate: priceDate ? formatEdgarDate(priceDate) : '—' },
     premiumDiscount: { display: premiumDiscount === null ? '—' : `${premiumDiscount.toFixed(2)}%`, value: premiumDiscount },
     aum: {
       display: netAssets === null ? '—' : formatAumDisplay(netAssets),
@@ -2861,8 +2874,12 @@ async function discoverOfficialFunds(config: UpdaterConfig, catalog: Map<string,
         try {
           const page = parseFundPage(await fetchText(url, '[ catalog   ] fund page', invescoHeaders(), config));
           if (!page) continue;
-          ctx.pages.set(page.ticker, ctx.pages.get(page.ticker) ?? page);
-          if (!ctx.pageUrls.has(page.ticker)) ctx.pageUrls.set(page.ticker, url);
+          // The sitemap can still list a fund's retired page (QBIG, with its former CUSIP): a ticker that already
+          // has a page keeps it, and its facts are read from that URL.
+          if (!ctx.pageUrls.has(page.ticker)) {
+            ctx.pageUrls.set(page.ticker, url);
+            ctx.pages.set(page.ticker, page);
+          }
           if (!catalog.has(page.ticker)) {
             catalog.set(page.ticker, catalogFundFromPage(page, url));
             added += 1;

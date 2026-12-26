@@ -1595,6 +1595,49 @@ describe('pipeline 4', () => {
 // network: timeouts, bounded retries, real concurrency, HISTORY_RANGE URL, TLS trust
 // ---------------------------------------------------------------------------
 
+describe('pipeline 5', () => {
+  test('a retired page the sitemap still lists does not replace the known page and its CUSIP', async () => {
+    quiet();
+    const [live] = MOCK_FUNDS;
+    const retired: MockFund = { ticker: live.ticker, cusip: '46137Y864', slug: 'invesco-retired-name-etf' };
+    const mock = installMockFetch({ listed: [live, retired] });
+    await withTempFeed([live], async (root) => {
+      await runUpdater(pipelineControls({ SKIP_YAHOO: 'true' }));
+      expect((await readIndex(root)).funds[0].cusip).toBe(live.cusip);
+      expect((await readJson(root, 'funds/AAA/meta.json')).identifiers.cusip).toBe(live.cusip);
+    });
+    expect(mock.requests.some((request) => request.url.includes(retired.cusip))).toBe(false);
+  });
+
+  test('NAV and close of one day give a premium, each under that date', async () => {
+    quiet();
+    installMockFetch({ listed: MOCK_FUNDS.slice(0, 1) });
+    await withTempFeed(MOCK_FUNDS.slice(0, 1), async (root) => {
+      await runUpdater(pipelineControls({ SKIP_YAHOO: 'true' }));
+      const meta = await readJson(root, 'funds/AAA/meta.json');
+      expect(meta.premiumDiscount.value).toBe(0.01);
+      expect([meta.nav.asOfDate, meta.marketPrice.asOfDate]).toEqual(['Oct 01 2026', 'Oct 01 2026']);
+    });
+  });
+
+  test('a published NAV and a fresh close of different days give no premium and keep their own dates', async () => {
+    quiet();
+    installMockFetch({ listed: MOCK_FUNDS.slice(0, 1) });
+    const mocked = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).includes('/prices?') ? new Response('', { status: 404 }) : mocked(input, init)) as unknown as typeof fetch;
+    await withTempFeed(MOCK_FUNDS.slice(0, 1), async (root) => {
+      writeFileSync(new URL('index.json', root), JSON.stringify({ funds: [seedIndexRow(MOCK_FUNDS[0], { nav: '$100.00', navValue: 100, asOfDate: 'Sep 01 2026' })] }));
+      await runUpdater(pipelineControls());
+      const meta = await readJson(root, 'funds/AAA/meta.json');
+      expect(meta.premiumDiscount.value).toBeNull();
+      expect([meta.nav.value, meta.nav.asOfDate, meta.marketPrice.value, meta.marketPrice.asOfDate]).toEqual([100, 'Sep 01 2026', 101, 'Sep 23 2026']);
+      const row = (await readIndex(root)).funds[0];
+      expect([row.asOfDate, row.premiumDiscountValue]).toEqual(['Sep 01 2026', null]);
+    });
+  });
+});
+
 describe('network', () => {
   test('a hanging request times out, is retried a bounded number of times, then fails', async () => {
     configureFetchForTests({ timeoutMs: 30, sleepMs: 0, lanes: 1 });
