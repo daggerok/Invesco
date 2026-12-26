@@ -4,7 +4,7 @@
 import { readFile as outputReadFile, readdir as outputReadDir } from 'node:fs/promises';
 import { createHash as outputCreateHash } from 'node:crypto';
 import { join as outputJoin } from 'node:path';
-import { fileURLToPath as outputFileURLToPath } from 'node:url';
+import { fileURLToPath as outputFileURLToPath, pathToFileURL } from 'node:url';
 
 // Console presentation; no changes to provider requests or persisted data.
 /** Presentation only: no requests, writes, filtering, or changes to updater state. */
@@ -96,11 +96,11 @@ function outputConfigEntries(config: Record<string, any>): [string, string][] {
     } else if (['AUM', 'TER', 'DIVIDEND_YIELD', 'SEC_YIELD'].includes(name)) {
       values.set(name, range(value));
     } else {
-      values.set(name, value instanceof Set ? [...value].join(',') || 'all' : Array.isArray(value) ? value.join(',') || 'all' : outputClean(value));
+      values.set(name, value instanceof Set ? Array.from(value).join(',') || 'all' : Array.isArray(value) ? value.join(',') || 'all' : outputClean(value));
     }
   }
   const first = ['MAX_FETCHES', 'REQUEST_SLEEP', 'CONCURRENCY'];
-  return [...values].sort(([a], [b]) => {
+  return Array.from(values).sort(([a], [b]) => {
     const ai = first.indexOf(a), bi = first.indexOf(b);
     return (ai < 0 ? first.length : ai) - (bi < 0 ? first.length : bi) || a.localeCompare(b);
   });
@@ -283,7 +283,7 @@ function outputCreateReporter(root: URL | string, total: number) {
     /** First [ done ] line: the statuses of every fund line this reporter printed. */
     summary(startedAt: number): string {
       const order = ['updated', 'unchanged', 'kept', 'skipped', 'failed'];
-      const statuses = [...order, ...[...tally.keys()].filter(status => !order.includes(status))];
+      const statuses = [...order, ...Array.from(tally.keys()).filter(status => !order.includes(status))];
       return `[ done      ] ${completed} fund${completed === 1 ? '' : 's'}: ${statuses.map(status => `${tally.get(status) ?? 0} ${status}`).join(', ')} in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
     },
   };
@@ -358,7 +358,7 @@ const SEC_FUND_TICKERS_URL = 'https://www.sec.gov/files/company_tickers_mf.json'
 const SEC_COMPANY_TICKERS_URL = 'https://www.sec.gov/files/company_tickers.json';
 const SEC_UA_DEFAULT = '';
 
-let API_ROOT = new URL('../api/invesco/', import.meta.url);
+let API_ROOT = new URL('../api/invesco/', pathToFileURL(__filename).href);
 let INDEX_FILE = new URL('index.json', API_ROOT);
 let STATE_FILE = new URL('update-state.json', API_ROOT);
 
@@ -1190,7 +1190,7 @@ export function dngTickerPricesUrl(ticker: string): string {
 export function parseSitemapFundPages(xml: string): string[] {
   const urls: string[] = [];
   const seen = new Set<string>();
-  for (const match of String(xml ?? '').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+  for (const match of Array.from(String(xml ?? '').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi))) {
     const url = cleanText(match[1]).replace(/^http:/i, 'https:');
     if (!FUND_PAGE_URL_RE.test(url) || seen.has(url)) continue;
     seen.add(url);
@@ -2854,7 +2854,7 @@ async function discoverOfficialFunds(config: UpdaterConfig, catalog: Map<string,
   }
   ctx.sitemapLoaded = true;
   const knownPages = new Map<string, string>();
-  for (const fund of catalog.values()) if (isFundPageUrl(fund.fundPage, fund.ticker)) knownPages.set(fund.fundPage, fund.ticker);
+  for (const fund of Array.from(catalog.values())) if (isFundPageUrl(fund.fundPage, fund.ticker)) knownPages.set(fund.fundPage, fund.ticker);
   const unknown: string[] = [];
   for (const url of urls) {
     const ticker = knownPages.get(url);
@@ -2921,7 +2921,7 @@ export async function runUpdater(config: UpdaterConfig): Promise<void> {
   //    sitemap lists.
   const catalog = new Map<string, CatalogFund>();
   const previousIndex = await readPreviousIndex();
-  for (const [ticker, row] of previousIndex) catalog.set(ticker, catalogFundFromIndex(ticker, row));
+  for (const [ticker, row] of Array.from(previousIndex)) catalog.set(ticker, catalogFundFromIndex(ticker, row));
   let catalogSource = 'published feed';
 
   const ctx: OfficialContext = { pageUrls: new Map(), pages: new Map(), sitemapLoaded: false, fresh: new Set(), cusipTickers: new Map() };
@@ -2942,12 +2942,12 @@ export async function runUpdater(config: UpdaterConfig): Promise<void> {
   for (const row of previousRows) if (current.indexOf(String(row.ticker)) < 0) catalog.delete(String(row.ticker));
   // Q27: a TICKERS entry outside the live catalog and the published funds stops the run before any fund request
   assertKnownTickers(config.tickers.length ? config.tickers : null, knownTickers(live, previousRows), 'the Invesco catalog (invesco.com sitemap) or published feed');
-  for (const fund of catalog.values()) {
+  for (const fund of Array.from(catalog.values())) {
     const cusip = ctx.pages.get(fund.ticker)?.cusip || fund.cusip;
     if (cusip) ctx.cusipTickers.set(cusip, [...(ctx.cusipTickers.get(cusip) ?? []), fund.ticker]);
   }
 
-  const universe = [...catalog.values()].sort((a, b) => (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
+  const universe = Array.from(catalog.values()).sort((a, b) => (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
   if (!universe.length) {
     console.log(
       '[ done      ] nothing to do: the invesco.com sitemap is unreachable and the published ' +
@@ -3248,7 +3248,7 @@ export const CONTROL_NAMES = [
   ...['PERFORMANCE', 'TOTAL_RETURN'].flatMap((prefix) => ['YTD', '1Y', '3Y', '5Y', '10Y'].map((period) => `${prefix}_${period}`)),
 ] as const;
 export type ControlName = (typeof CONTROL_NAMES)[number];
-export const CONFIG_FILE_URL = new URL('./update-data.config.json', import.meta.url);
+export const CONFIG_FILE_URL = new URL('./update-data.config.json', pathToFileURL(__filename).href);
 const LEGACY_ENV_ALIASES: Partial<Record<ControlName, string[]>> = {
   MAX_FETCHES: ['INVESCO_LIMIT'],
   HISTORY_PAGE_SIZE: ['HISTORICAL_PAGE_SIZE'],
@@ -3328,8 +3328,8 @@ export async function main(argv: string[] = process.argv.slice(2), env: Record<s
   await runUpdater(readConfig(controls));
 }
 
-if ((import.meta as { main?: boolean }).main) {
-  await main().catch((error) => {
+if (require.main === module) {
+  main().catch((error) => {
     console.error(error instanceof Error ? error.stack : String(error));
     process.exitCode = 1;
   });

@@ -1,10 +1,10 @@
-// Bun's test runner provides these globals at runtime.
-// @ts-ignore bun types are intentionally not required for this zero-dependency Bun script.
+/// <reference types="bun" />
+/// <reference lib="esnext" />
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   parseRange,
   parseAumRange,
@@ -85,9 +85,9 @@ import {
 // Shared setup: a clean environment, a pinned time zone, restored globals
 // ---------------------------------------------------------------------------
 
-const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const read = (path: string) => readFileSync(new URL(`../${path}`, pathToFileURL(__filename).href), 'utf8');
 const file = JSON.parse(read('scripts/update-data.config.json')) as Record<string, string>;
-const DEFAULT_API_ROOT = new URL('../api/invesco/', import.meta.url);
+const DEFAULT_API_ROOT = new URL('../api/invesco/', pathToFileURL(__filename).href);
 
 // Control variables the workflow or the owner's shell may export. Tests pass explicit env objects,
 // but the updater also reads a few process-wide variables, so they are removed for every test.
