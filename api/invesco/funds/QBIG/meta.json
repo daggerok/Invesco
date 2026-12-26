@@ -1,84 +1,84 @@
 {
  "ticker": "QBIG",
- "name": "Invesco Mega QQQ ETF",
+ "name": "Invesco Top QQQ ETF",
  "listed": true,
  "category": "US Equity",
- "categoryPath": "Equity, U.S. Equity",
+ "categoryPath": "Equity, US Equity",
  "source": {
   "fundPage": "https://www.invesco.com/us/en/financial-products/etfs/invesco-top-qqq-etf.html",
-  "holdingsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137Y864/holdings/fund?idType=cusip&productType=ETF",
-  "performanceApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137Y864/performance/standard?idType=cusip&productType=ETF&performanceSubType=annualized&performancePeriod=monthly",
-  "pricesApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137Y864/prices?idType=cusip&productType=ETF&variationType=priceListing&productSubType=ETF",
-  "yieldsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137Y864?expand=nav&idType=cusip&productType=ETF&variationType=yieldInformation&managementFeeWaiver=0.0",
+  "holdingsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090A671/holdings/fund?idType=cusip&productType=ETF",
+  "performanceApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090A671/performance/standard?idType=cusip&productType=ETF&performanceSubType=annualized&performancePeriod=monthly",
+  "pricesApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090A671/prices?idType=cusip&productType=ETF&variationType=priceListing&productSubType=ETF",
+  "yieldsApi": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090A671?expand=nav&idType=cusip&productType=ETF&variationType=yieldInformation&managementFeeWaiver=0.0",
   "yahooChart": "https://query1.finance.yahoo.com/v8/finance/chart/QBIG",
   "holdingsSource": "invesco.com fund holdings API (dng-api.invesco.com)",
   "historySource": "Yahoo Finance public chart API (adjusted close)",
   "provider": "invesco.com fund pages and fund API + Yahoo Finance public chart API"
  },
  "identifiers": {
-  "cusip": "46137Y864",
-  "isin": "US46137Y8646",
-  "indexTicker": null
+  "cusip": "46090A671",
+  "isin": "US46090A6718",
+  "indexTicker": "NDXMEGAT"
  },
  "expenseRatio": {
   "display": "0.29%",
   "value": 0.29,
   "gross": {
-   "display": "0.29%",
-   "value": 0.29
+   "display": "0.38%",
+   "value": 0.38
   }
  },
  "nav": {
-  "display": "$41.81",
-  "value": 41.807427,
+  "display": "$36.87",
+  "value": 36.872445,
   "asOfDate": "Dec 24 2026"
  },
  "marketPrice": {
   "display": "$36.86",
-  "value": 36.858,
+  "value": 36.8578,
   "asOfDate": "Dec 24 2026"
  },
  "premiumDiscount": {
-  "display": "-11.84%",
-  "value": -11.84
+  "display": "-0.04%",
+  "value": -0.04
  },
  "aum": {
-  "display": "$33.45 M",
-  "value": 33445983.5,
-  "asOfDate": "—",
-  "source": "previous run"
+  "display": "$27.65 M",
+  "value": 27654370.84,
+  "asOfDate": "Dec 24 2026",
+  "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": null,
-  "dividendYieldText": "—",
-  "dividendYieldBasis": null,
-  "dividendYieldKind": "indicated (latest distribution x inferred frequency / market price)",
-  "distributionRate": null,
-  "secYield": null,
-  "secYieldText": "—",
+  "dividendYield": 1.72,
+  "dividendYieldText": "1.72%",
+  "dividendYieldBasis": "official-trailing-12m",
+  "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
+  "distributionRate": 1.72,
+  "secYield": 2.62,
+  "secYieldText": "2.62%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
-  "derivedFrom": "last published official Invesco returns (not refreshed in this run); mo1/qtd derived from adjusted closes (Yahoo chart API)",
+  "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
-   "asOfDate": "Aug 31 2026",
+   "asOfDate": "Nov 30 2026",
    "priceReturnsAsOf": "Dec 24 2026",
-   "mo1": 1.15,
-   "mo1Text": "1.15%",
+   "mo1": 2.79,
+   "mo1Text": "2.79%",
    "qtd": -8.63,
    "qtdText": "-8.63%",
-   "ytd": 8.01,
-   "ytdText": "8.01%",
-   "yr1": 17.66,
-   "yr1Text": "17.66%",
+   "ytd": -0.05,
+   "ytdText": "-0.05%",
+   "yr1": -3.13,
+   "yr1Text": "-3.13%",
    "yr3": null,
    "yr3Text": "—",
    "yr5": null,
    "yr5Text": "—",
    "yr10": null,
    "yr10Text": "—",
-   "sinceInception": 18.91,
-   "sinceInceptionText": "18.91%"
+   "sinceInception": 11.9,
+   "sinceInceptionText": "11.90%"
   },
   "quarterEnd": {
    "asOfDate": "Sep 30 2026",
@@ -89,8 +89,8 @@
    "yr10": null,
    "sinceInception": null
   },
-  "returnsBasis": "last published official Invesco NAV total returns (not refreshed in this run: invesco.com provided no month-end table for this fund, for example a renamed or delisted one); periods Invesco did not publish are filled from adjusted closes",
-  "performanceAsOf": "2026-08-31"
+  "returnsBasis": "official Invesco month-end NAV total returns (invesco.com fund API); periods Invesco does not publish (young funds) are filled from adjusted closes up to the last close (performanceAsOf is the date of the official table, the filled periods end later)",
+  "performanceAsOf": "2026-11-30"
  },
  "distributions": {
   "frequency": "Unknown",
@@ -111,9 +111,9 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 18,
-  "asOfDate": null,
-  "asOf": "—",
+  "totalRows": 20,
+  "asOfDate": "2026-12-24",
+  "asOf": "Dec 24 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
