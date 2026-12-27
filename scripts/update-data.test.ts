@@ -54,7 +54,7 @@ import {
   holdingsGuard,
   holdingsWeightCount,
   HOLDINGS_GUARD_RELAX,
-  CLOSED_FUNDS,
+  CLOSED_FUNDS, REMOVED_FUNDS,
   closedFund,
   withoutClosedInception,
   RENAMED_FUNDS,
@@ -1237,7 +1237,18 @@ describe('pipeline 2', () => {
         installMockFetch({ listed: MOCK_FUNDS.slice(1, 2) });
         await runUpdater(pipelineControls({ SKIP_YAHOO: 'true' }));
         expect(snapshot(dir)).toEqual(aged);
+        // on the REMOVED_FUNDS list: a run with TICKERS keeps it, a full run drops its row and files, and the next one does not bring it back
+        REMOVED_FUNDS.push('AAA');
+        installMockFetch({ listed: MOCK_FUNDS.slice(0, 2) });
+        await runUpdater(pipelineControls({ SKIP_YAHOO: 'true', TICKERS: 'BBB' }));
+        expect((await readIndex(root)).funds.map((row) => row.ticker)).toEqual(['AAA', 'BBB']);
+        for (let i = 0; i < 2; i++) {
+          await runUpdater(pipelineControls({ SKIP_YAHOO: 'true' }));
+          expect((await readIndex(root)).funds.map((row) => row.ticker)).toEqual(['BBB']);
+          expect(Object.keys(contents()).filter((path) => path.includes('AAA'))).toEqual([]);
+        }
       } finally {
+        if (REMOVED_FUNDS.includes('AAA')) REMOVED_FUNDS.splice(REMOVED_FUNDS.indexOf('AAA'), 1);
         CLOSED_FUNDS.splice(CLOSED_FUNDS.indexOf(entry), 1);
       }
     });
