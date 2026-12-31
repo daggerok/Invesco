@@ -29,28 +29,28 @@
   }
  },
  "nav": {
-  "display": "$162.14",
-  "value": 162.135639,
-  "asOfDate": "Dec 24 2026"
+  "display": "$158.82",
+  "value": 158.820106,
+  "asOfDate": "Dec 31 2026"
  },
  "marketPrice": {
-  "display": "$162.12",
-  "value": 162.1184,
-  "asOfDate": "Dec 24 2026"
+  "display": "$158.73",
+  "value": 158.7277,
+  "asOfDate": "Dec 31 2026"
  },
  "premiumDiscount": {
-  "display": "-0.01%",
-  "value": -0.01
+  "display": "-0.06%",
+  "value": -0.06
  },
  "aum": {
-  "display": "$239.96 M",
-  "value": 239960745.13,
-  "asOfDate": "Dec 24 2026",
+  "display": "$246.17 M",
+  "value": 246171163.59,
+  "asOfDate": "Dec 31 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 0.44,
-  "dividendYieldText": "0.44%",
+  "dividendYield": 0.45,
+  "dividendYieldText": "0.45%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.22,
@@ -62,11 +62,11 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 24 2026",
-   "mo1": 1.6,
-   "mo1Text": "1.60%",
-   "qtd": 0.7,
-   "qtdText": "0.70%",
+   "priceReturnsAsOf": "Dec 31 2026",
+   "mo1": -3.47,
+   "mo1Text": "-3.47%",
+   "qtd": -3.13,
+   "qtdText": "-3.13%",
    "ytd": 8.14,
    "ytdText": "8.14%",
    "yr1": 8.93,
@@ -367,9 +367,9 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 104,
-  "asOfDate": "2026-12-24",
-  "asOf": "Dec 24 2026",
+  "totalRows": 103,
+  "asOfDate": "2026-12-30",
+  "asOf": "Dec 30 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -381,8 +381,8 @@
    "history/005.json"
   ],
   "pageSize": 1000,
-  "totalRows": 4207,
-  "asOf": "Dec 24 2026",
+  "totalRows": 4211,
+  "asOf": "Dec 31 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

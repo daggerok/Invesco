@@ -29,28 +29,28 @@
   }
  },
  "nav": {
-  "display": "$143.33",
-  "value": 143.32957,
-  "asOfDate": "Dec 24 2026"
+  "display": "$141.89",
+  "value": 141.89127,
+  "asOfDate": "Dec 31 2026"
  },
  "marketPrice": {
-  "display": "$143.42",
-  "value": 143.42,
-  "asOfDate": "Dec 24 2026"
+  "display": "$141.90",
+  "value": 141.9,
+  "asOfDate": "Dec 31 2026"
  },
  "premiumDiscount": {
-  "display": "0.06%",
-  "value": 0.06
+  "display": "0.01%",
+  "value": 0.01
  },
  "aum": {
-  "display": "$1,636.82 M",
-  "value": 1636823685.85,
-  "asOfDate": "Dec 24 2026",
+  "display": "$1,616.14 M",
+  "value": 1616141569.04,
+  "asOfDate": "Dec 31 2026",
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 0.66,
-  "dividendYieldText": "0.66%",
+  "dividendYield": 0.67,
+  "dividendYieldText": "0.67%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.71,
@@ -62,11 +62,11 @@
   "derivedFrom": "official Invesco month-end returns (invesco.com fund API); mo1/qtd derived from adjusted closes (Yahoo chart API)",
   "monthEnd": {
    "asOfDate": "Nov 30 2026",
-   "priceReturnsAsOf": "Dec 24 2026",
-   "mo1": -1.59,
-   "mo1Text": "-1.59%",
-   "qtd": -0.7,
-   "qtdText": "-0.70%",
+   "priceReturnsAsOf": "Dec 31 2026",
+   "mo1": -3.62,
+   "mo1Text": "-3.62%",
+   "qtd": -2.44,
+   "qtdText": "-2.44%",
    "ytd": 9.68,
    "ytdText": "9.68%",
    "yr1": 11.29,
@@ -409,8 +409,8 @@
   ],
   "pageSize": 250,
   "totalRows": 287,
-  "asOfDate": "2026-12-24",
-  "asOf": "Dec 24 2026",
+  "asOfDate": "2026-12-30",
+  "asOf": "Dec 30 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
@@ -423,8 +423,8 @@
    "history/006.json"
   ],
   "pageSize": 1000,
-  "totalRows": 5034,
-  "asOf": "Dec 24 2026",
+  "totalRows": 5038,
+  "asOf": "Dec 31 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
