@@ -49,13 +49,13 @@
   "source": "Invesco fund API prices endpoint (net assets / market value)"
  },
  "yields": {
-  "dividendYield": 0.17,
-  "dividendYieldText": "0.17%",
+  "dividendYield": 0.18,
+  "dividendYieldText": "0.18%",
   "dividendYieldBasis": "official-trailing-12m",
   "dividendYieldKind": "trailing 12-month distribution rate, published by invesco.com",
   "distributionRate": 0.05,
-  "secYield": -0.15,
-  "secYieldText": "-0.15%",
+  "secYield": -0.06,
+  "secYieldText": "-0.06%",
   "secYieldKind": "30-day SEC yield as published by invesco.com (fixed income funds; most equity funds publish none)"
  },
  "returns": {
@@ -320,8 +320,8 @@
   ],
   "pageSize": 250,
   "totalRows": 33,
-  "asOfDate": "2026-12-30",
-  "asOf": "Dec 30 2026",
+  "asOfDate": "2026-12-31",
+  "asOf": "Dec 31 2026",
   "source": "invesco.com fund holdings API (dng-api.invesco.com)"
  },
  "history": {
