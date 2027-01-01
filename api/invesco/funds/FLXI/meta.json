@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$47.39",
-  "value": 47.388151,
+  "display": "$47.10",
+  "value": 47.096676,
   "asOfDate": "Dec 31 2026"
  },
  "marketPrice": {
-  "display": "$47.38",
-  "value": 47.3841,
+  "display": "$47.11",
+  "value": 47.1098,
   "asOfDate": "Dec 31 2026"
  },
  "premiumDiscount": {
-  "display": "-0.01%",
-  "value": -0.01
+  "display": "0.03%",
+  "value": 0.03
  },
  "aum": {
   "display": "$14.19 M",
@@ -49,8 +49,8 @@
   "source": "previous run"
  },
  "yields": {
-  "dividendYield": 4.49,
-  "dividendYieldText": "4.49%",
+  "dividendYield": 4.52,
+  "dividendYieldText": "4.52%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
   "distributionRate": 5.33,
@@ -61,12 +61,12 @@
  "returns": {
   "derivedFrom": "adjusted market-price closes (Yahoo chart API), not official NAV returns",
   "monthEnd": {
-   "asOfDate": "Dec 30 2026",
-   "priceReturnsAsOf": "Dec 30 2026",
-   "mo1": -0.63,
-   "mo1Text": "-0.63%",
-   "qtd": 1.91,
-   "qtdText": "1.91%",
+   "asOfDate": "Dec 31 2026",
+   "priceReturnsAsOf": "Dec 31 2026",
+   "mo1": -1.09,
+   "mo1Text": "-1.09%",
+   "qtd": null,
+   "qtdText": "—",
    "ytd": null,
    "ytdText": "—",
    "yr1": null,
@@ -81,7 +81,7 @@
    "sinceInceptionText": "—"
   },
   "quarterEnd": {
-   "asOfDate": "Sep 30 2026",
+   "asOfDate": "Dec 31 2026",
    "ytd": null,
    "yr1": null,
    "yr3": null,
@@ -90,7 +90,7 @@
    "sinceInception": null
   },
   "returnsBasis": "derived from adjusted market-price closes (Yahoo chart API), estimates and not official NAV returns",
-  "performanceAsOf": "2026-12-30"
+  "performanceAsOf": "2026-12-31"
  },
  "distributions": {
   "frequency": "Monthly",
@@ -157,8 +157,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 213,
-  "asOf": "Dec 30 2026",
+  "totalRows": 214,
+  "asOf": "Dec 31 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

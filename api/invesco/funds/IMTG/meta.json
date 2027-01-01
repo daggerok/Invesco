@@ -29,18 +29,18 @@
   }
  },
  "nav": {
-  "display": "$46.81",
-  "value": 46.811195,
+  "display": "$46.35",
+  "value": 46.346753,
   "asOfDate": "Dec 31 2026"
  },
  "marketPrice": {
-  "display": "$46.89",
-  "value": 46.8858,
+  "display": "$46.44",
+  "value": 46.4414,
   "asOfDate": "Dec 31 2026"
  },
  "premiumDiscount": {
-  "display": "0.16%",
-  "value": 0.16
+  "display": "0.20%",
+  "value": 0.2
  },
  "aum": {
   "display": "$14.07 M",
@@ -49,8 +49,8 @@
   "source": "previous run"
  },
  "yields": {
-  "dividendYield": 4.23,
-  "dividendYieldText": "4.23%",
+  "dividendYield": 4.27,
+  "dividendYieldText": "4.27%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
   "distributionRate": 6.84,
@@ -61,12 +61,12 @@
  "returns": {
   "derivedFrom": "adjusted market-price closes (Yahoo chart API), not official NAV returns",
   "monthEnd": {
-   "asOfDate": "Dec 30 2026",
-   "priceReturnsAsOf": "Dec 30 2026",
-   "mo1": -0.49,
-   "mo1Text": "-0.49%",
-   "qtd": 2.27,
-   "qtdText": "2.27%",
+   "asOfDate": "Dec 31 2026",
+   "priceReturnsAsOf": "Dec 31 2026",
+   "mo1": -0.6,
+   "mo1Text": "-0.60%",
+   "qtd": null,
+   "qtdText": "—",
    "ytd": null,
    "ytdText": "—",
    "yr1": null,
@@ -81,7 +81,7 @@
    "sinceInceptionText": "—"
   },
   "quarterEnd": {
-   "asOfDate": "Sep 30 2026",
+   "asOfDate": "Dec 31 2026",
    "ytd": null,
    "yr1": null,
    "yr3": null,
@@ -90,7 +90,7 @@
    "sinceInception": null
   },
   "returnsBasis": "derived from adjusted market-price closes (Yahoo chart API), estimates and not official NAV returns",
-  "performanceAsOf": "2026-12-30"
+  "performanceAsOf": "2026-12-31"
  },
  "distributions": {
   "frequency": "Monthly",
@@ -153,8 +153,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 213,
-  "asOf": "Dec 30 2026",
+  "totalRows": 214,
+  "asOf": "Dec 31 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
